@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Investimento e Aposentadoria | Calculadoras</title>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--navy:#14284B;--navy2:#0b1a36;--gold:#B8860B;--gold2:#E8C066;--grey:#5A626A;--bg:#F4F6F9;--card:#fff;--ink:#14284B;--line:#d6dbe3;--brick:#9E3A38;--ok:#2f7d4f;--chart-base:#14284B;--panel:#e9eef5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1428;--card:#13213f;--ink:#e8edf6;--grey:#a9b3c2;--line:#2b3b5c;--panel:#182a4d;--chart-base:#9fbdf0;--ok:#6fd39a;--brick:#e0807d;--gold:#E8C066}}
+:root[data-theme="dark"]{--bg:#0b1428;--card:#13213f;--ink:#e8edf6;--grey:#a9b3c2;--line:#2b3b5c;--panel:#182a4d;--chart-base:#9fbdf0;--ok:#6fd39a;--brick:#e0807d;--gold:#E8C066}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Calibri,Carlito,system-ui,sans-serif}
+.hero{background:radial-gradient(ellipse at 50% 120%,#2a3f6b 0,var(--navy) 45%,var(--navy2) 100%);color:#fff;text-align:center;padding:40px 20px 44px;border-bottom:4px solid var(--gold)}
+.kick{color:var(--gold2);font-weight:700;letter-spacing:.12em;font-size:.85rem;display:flex;align-items:center;gap:14px;max-width:760px;margin:0 auto 22px}
+.kick:before,.kick:after{content:"";flex:1;height:1px;background:var(--gold2);opacity:.7}
+h1{font:700 clamp(2rem,6vw,3.4rem)/1.05 "Libre Caslon Text",Georgia,serif;margin:0;letter-spacing:.02em}
+h1 span{color:var(--gold2);display:block}
+.dia{width:240px;height:1px;background:var(--gold2);margin:22px auto;position:relative;opacity:.9}
+.dia:after{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;background:var(--gold2);transform:translateX(-50%) rotate(45deg)}
+.hero p{font:italic 1.2rem/1.4 "Libre Caslon Text",Georgia,serif;color:#dfe7f5;margin:0}
+main{max-width:980px;margin:0 auto;padding:26px 16px 50px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{font:700 1rem Calibri,Carlito,sans-serif;padding:11px 20px;border-radius:6px;border:2px solid var(--navy);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--gold)}
+@media (prefers-color-scheme:dark){.tabs button{border-color:var(--line)}.tabs button[aria-selected="true"]{background:var(--gold);color:#0b1428}}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section.panel{background:var(--card);border-radius:10px;padding:26px;border:1px solid var(--line);border-top:4px solid var(--navy)}
+section[hidden]{display:none}
+h2{font:700 1.5rem "Libre Caslon Text",Georgia,serif;margin:0 0 4px}
+.lead{color:var(--grey);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 26px}
+.g3{grid-template-columns:repeat(3,1fr)}
+label{display:block;font-weight:700;font-size:.95rem;margin-bottom:5px}
+input::placeholder{color:var(--grey);opacity:.55}
+input{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.go{font:700 1.05rem Calibri,Carlito,sans-serif;color:#fff;background:var(--navy);border:2px solid var(--gold);border-radius:8px;padding:12px 44px;cursor:pointer}
+@media (prefers-color-scheme:dark){.go{background:var(--gold);color:#0b1428}}
+.clear{background:none;border:0;font:inherit;color:var(--grey);cursor:pointer;text-decoration:underline}
+.box{border-left:5px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;padding:14px 20px;margin:22px 0 0}
+.box p{margin:0 0 8px}.box p:last-child{margin:0}
+.box .lb{color:var(--gold);font-weight:700;letter-spacing:.06em;font-size:.85rem;display:block;margin-bottom:4px}
+.rates{font-weight:700}
+.rates i{font-style:normal;color:var(--gold);margin:0 8px}
+.center{text-align:center;margin-top:22px}
+.out{margin-top:22px;background:var(--navy);color:#fff;border-radius:10px;padding:20px 22px;text-align:center;border-bottom:4px solid var(--gold)}
+.out p{margin:4px 0;font-size:1.15rem}
+.out b{font-weight:700;color:var(--gold2)}
+.res{margin-top:24px}
+.res h3{font:700 1.2rem "Libre Caslon Text",Georgia,serif;margin:0 0 12px}
+.msg{background:var(--bg);border-radius:8px;padding:14px 18px;margin-bottom:12px;border:1px solid var(--line)}
+.msg b{display:block;margin-top:4px}
+.good{color:var(--ok)}.bad{color:var(--brick)}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.cards .cd{flex:1 1 200px;max-width:260px}
+.cd{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:14px;text-align:center}
+.cd h4{margin:0 0 6px;font-size:.95rem}
+.cd .v{font-size:1.3rem;font-weight:700}
+.cd small{display:block;color:var(--grey);font-size:.8rem;margin-top:4px;line-height:1.3}
+.chartbox{position:relative;height:400px;margin-top:22px}
+.err{color:var(--brick);font-weight:700;margin-top:12px}
+.legal{margin-top:26px;background:var(--navy);color:#e6ecf7;border-radius:8px;padding:16px 22px;font-size:.88rem}
+.legal b{color:var(--gold2);display:block;margin-bottom:4px;letter-spacing:.05em}
+
+.mw{position:relative}.mw:before{content:"R$";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--grey);font-weight:700;pointer-events:none}.mw input{padding-left:44px}
+input[type=range]{padding:0;border:0;margin-top:8px;accent-color:var(--gold);height:22px;background:transparent}
+.sumline{margin:0 0 14px;padding:14px 18px;border-left:5px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:1.05rem}
+.qt{display:block;font:700 1rem "Libre Caslon Text",Georgia,serif;color:var(--ink);margin-bottom:6px}
+.out .qt{color:var(--gold2);margin-bottom:10px}
+.foot{text-align:center;margin-top:28px;padding:22px 16px;border-top:1px solid var(--line);color:var(--grey);font-size:.95rem}
+.foot b{color:var(--ink)}
+.foot a{color:var(--gold);font-weight:700}
+.pix{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:12px 16px}
+.pix button{font:700 .9rem Calibri,Carlito,sans-serif;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:6px;padding:7px 14px;cursor:pointer}
+@media (prefers-color-scheme:dark){.pix button{background:var(--gold);color:#0b1428}}
+.hint{color:var(--grey);font-size:.82rem;margin-top:4px}
+.note2{color:var(--grey);font-size:.85rem;margin-top:10px}
+@media(max-width:720px){.grid,.g3{grid-template-columns:1fr}.cards .cd{flex-basis:calc(50% - 6px)}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="kick">FERRAMENTAS DO LIVRO</div>
+<h1>INVESTIMENTO E <span>APOSENTADORIA</span></h1>
+<div class="dia"></div>
+<p>Simule o seu sistema para não depender do INSS</p>
+</header>
+
+<main>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="a">Simulador por meta</button>
+<button role="tab" aria-selected="false" data-t="b">Cenários no tempo</button>
+</div>
+
+<section class="panel" id="a">
+<h2>Simulador de Aposentadoria</h2>
+<p class="lead">Descubra quanto você acumula, quanto pode gastar por mês e se deixa herança. Os valores em cinza são só exemplos: digite os seus ou arraste as barras. O R$ e os pontos aparecem sozinhos.</p>
+<div class="grid">
+<div><label for="a_renda">Quanto você ganha por mês?</label><input id="a_renda" data-r="0,50000,100" type="text" inputmode="decimal" autocomplete="off" placeholder="3.000"></div>
+<div><label for="a_inv">Quanto você já tem investido?</label><input id="a_inv" data-r="0,2000000,1000" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+<div><label for="a_meta">Com quanto de patrimônio você quer se aposentar?</label><input id="a_meta" data-r="0,10000000,10000" type="text" inputmode="decimal" autocomplete="off" placeholder="1.000.000"></div>
+<div><label for="a_pct">Quantos % da sua renda você investe?</label><input id="a_pct" data-r="0,100,1" type="text" inputmode="decimal" autocomplete="off" placeholder="10"></div>
+<div><label for="a_idade">Qual sua idade atual?</label><input id="a_idade" type="text" inputmode="numeric" autocomplete="off" placeholder="30" data-r="18,80,1"></div>
+<div><label for="a_ret">Com quantos anos você deseja se aposentar?</label><input id="a_ret" type="text" inputmode="numeric" autocomplete="off" placeholder="70" data-r="40,90,1"></div>
+<div><label for="a_rent">Sua rentabilidade total anual projetada (%)</label><input id="a_rent" type="text" inputmode="decimal" autocomplete="off" placeholder="10" data-r="1,20,0.5"></div>
+<div><label for="a_gasto">Quanto você pretende gastar por mês aposentado?</label><input id="a_gasto" data-r="0,50000,100" type="text" inputmode="decimal" autocomplete="off" placeholder="4.000"></div>
+<div><label for="a_inf">Inflação anual esperada (%)</label><input id="a_inf" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-r="0,10,0.5"><div class="hint"><b>Média do Brasil:</b> a inflação (IPCA) ficou perto de 5% ao ano na última década. Com 0%, os valores ficam nominais; com inflação, tudo aparece em reais de hoje.</div></div>
+<div><label for="a_saque">Taxa de retirada anual (%)</label><input id="a_saque" type="text" inputmode="decimal" autocomplete="off" placeholder="4" data-r="3,8,0.5"><div class="hint"><b>Regra dos 4%</b> (William Bengen): sacar cerca de 4% do patrimônio por ano tende a fazê-lo durar uns 30 anos, numa carteira diversificada. Em branco, usamos 4%.</div></div>
+</div>
+<div class="row"><button class="go" id="a_go">Calcular</button><button class="clear" id="a_clr">Limpar</button></div>
+<div id="a_out"></div>
+<div class="chartbox" id="a_cw" hidden><canvas id="chartA" role="img" aria-label="Evolução do patrimônio por idade"></canvas></div>
+</section>
+
+<section class="panel" id="b" hidden>
+<h2>Cenários de patrimônio</h2>
+<p class="lead">Os valores em cinza são só exemplos. Compare três cenários de retorno ao longo da vida, da fase de aportes até os 100 anos.</p>
+<div class="grid g3">
+<div><label for="b_idade">Idade atual:</label><input id="b_idade" type="text" inputmode="numeric" autocomplete="off" placeholder="30" data-r="18,80,1"></div>
+<div><label for="b_ret">Idade aposentadoria:</label><input id="b_ret" type="text" inputmode="numeric" autocomplete="off" placeholder="60" data-r="40,90,1"></div>
+<div><label for="b_ini">Aporte inicial (R$):</label><input id="b_ini" data-r="0,500000,1000" type="text" inputmode="decimal" autocomplete="off" placeholder="20.000"></div>
+<div><label for="b_men">Aporte mensal (R$):</label><input id="b_men" data-r="0,20000,100" type="text" inputmode="decimal" autocomplete="off" placeholder="1.500"></div>
+<div><label for="b_gasto">Gasto após aposentadoria (R$):</label><input id="b_gasto" data-r="0,50000,100" type="text" inputmode="decimal" autocomplete="off" placeholder="7.000"></div>
+<div><label for="b_rent">Rentabilidade anual, cenário base (%):</label><input id="b_rent" type="text" inputmode="decimal" autocomplete="off" placeholder="4,5" data-r="1,15,0.5"></div>
+<div><label for="b_inf">Inflação anual esperada (%):</label><input id="b_inf" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-r="0,10,0.5"><div class="hint"><b>Média do Brasil:</b> a inflação (IPCA) ficou perto de 5% ao ano na última década. Com 0%, os valores ficam nominais; com inflação, tudo aparece em reais de hoje.</div></div>
+<div><label for="b_saque">Taxa de retirada anual (%):</label><input id="b_saque" type="text" inputmode="decimal" autocomplete="off" placeholder="4" data-r="3,8,0.5"><div class="hint"><b>Regra dos 4%</b> (William Bengen): sacar cerca de 4% do patrimônio por ano tende a fazê-lo durar uns 30 anos, numa carteira diversificada. Em branco, usamos 4%.</div></div>
+</div>
+<div class="box"><span class="lb">IMPORTANTE</span>
+<p>Recomendamos não alterar a rentabilidade usada nas projeções.</p>
+<p>O retorno é a única variável que não conseguimos prever ou controlar com precisão. Por isso, utilizamos três cenários para aproximar as simulações da realidade:</p>
+<p class="rates">Conservador: <span id="r_c">3,5</span>% a.a.<i>|</i>Base: <span id="r_b">4,5</span>% a.a.<i>|</i>Otimista: <span id="r_o">5,5</span>% a.a.</p></div>
+<div class="row"><button class="go" id="b_go">Simular</button><button class="clear" id="b_clr">Limpar</button></div>
+<div id="b_err"></div>
+<div class="out" id="b_sum" hidden></div>
+<p class="sumline" id="b_line" hidden></p>
+<div class="cards" id="b_cards" style="margin-top:14px"></div>
+<div class="chartbox"><canvas id="chart" role="img" aria-label="Patrimônio por idade nos três cenários"></canvas></div>
+</section>
+
+<div class="legal"><b>AVISO LEGAL E PROPÓSITO EDITORIAL</b>Estas calculadoras têm caráter estritamente educacional e não constituem recomendação personalizada de compra ou venda de valores mobiliários. Rentabilidade anual convertida em taxa mensal; aportes e retiradas no fim de cada mês, em reais nominais, a inflação informada é descontada para mostrar tudo em reais de hoje.</div>
+<footer class="foot">
+<p style="margin:0">Desenvolvido por <b>Albert Bidjeke</b></p>
+<div class="pix"><span>Gostou? Contribua via <b>Pix</b>: albertbidjeke@gmail.com</span><button id="pix_cp" type="button">Copiar chave Pix</button></div>
+</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:2});
+const brl0=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
+const num=id=>parseFloat(String($(id).value).replace(/\./g,"").replace(",","."))||0;
+const MONEY=["a_renda","a_inv","a_meta","a_gasto","b_ini","b_men","b_gasto"],
+ PCT={a_pct:100,a_rent:50,a_inf:50,a_saque:20,b_rent:50,b_inf:50,b_saque:20},
+ AGE={a_idade:100,a_ret:100,b_idade:100,b_ret:100};
+const fm=v=>{const p=String(v).replace(/[^\d,]/g,"").split(",");const i=p[0].replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,".");return p.length>1?i+","+p.slice(1).join("").slice(0,2):i};
+const fp=(v,mx)=>{const p=String(v).replace(/\./g,",").replace(/[^\d,]/g,"").split(",");const t=p.length>1?p[0].slice(0,3)+","+p.slice(1).join("").slice(0,2):p[0].slice(0,3);return parseFloat(t.replace(",","."))>mx?String(mx):t};
+const fi=(v,mx)=>{const t=String(v).replace(/\D/g,"").slice(0,3);return +t>mx?String(mx):t};
+const mask=(id,f)=>{const e=$(id);e.value=f(e.value.replace(/^(\d+)\.(\d+)$/,"$1,$2"));e.addEventListener("input",()=>{e.value=f(e.value)})};
+MONEY.forEach(id=>{const e=$(id),w=document.createElement("div");w.className="mw";e.parentNode.insertBefore(w,e);w.appendChild(e);e.addEventListener("input",()=>{e.value=fm(e.value)})});
+Object.keys(PCT).forEach(id=>mask(id,v=>fp(v,PCT[id])));
+Object.keys(AGE).forEach(id=>mask(id,v=>fi(v,AGE[id])));
+
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  $("a").hidden=b.dataset.t!=="a"; $("b").hidden=b.dataset.t!=="b";
+});
+
+const fmtp=v=>String(v).replace(".",",");
+const mk=(old,cv,labels,ds,tc,gc)=>{if(old)old.destroy();Chart.defaults.font.family="Calibri,Carlito,sans-serif";
+  return new Chart($(cv),{type:"line",data:{labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
+  plugins:{legend:{labels:{color:tc,usePointStyle:true}},tooltip:{callbacks:{title:c=>"Idade "+c[0].label,label:c=>c.dataset.label+": "+brl0(c.parsed.y)}}},
+  scales:{x:{title:{display:true,text:"Idade",color:tc},ticks:{color:tc},grid:{color:gc}},
+  y:{beginAtZero:true,title:{display:true,text:"Patrimônio (R$)",color:tc},ticks:{color:tc,callback:v=>"R$ "+v.toLocaleString("pt-BR")},grid:{color:gc}}}}})};
+const theme=()=>{const d=matchMedia("(prefers-color-scheme: dark)").matches;return{d,tc:d?"#a9b3c2":"#5A626A",gc:d?"#2b3b5c":"#d6dbe3"}};
+
+/* sliders sincronizados com os campos */
+document.querySelectorAll("input[data-r]").forEach(inp=>{
+  const [mn,mx,st]=inp.dataset.r.split(",");
+  const r=document.createElement("input");r.type="range";r.min=mn;r.max=mx;r.step=st;r.value=num(inp.id);
+  const lb=document.querySelector(`label[for="${inp.id}"]`);r.setAttribute("aria-label",lb?lb.textContent:inp.id);
+  const isM=MONEY.includes(inp.id);
+  (inp.closest(".mw")||inp).insertAdjacentElement("afterend",r);
+  r.oninput=()=>{inp.value=isM?fm(String(r.value)):String(r.value).replace(".",",");inp.closest("section").id==="a"?runA(1):runB(1)};
+  inp.addEventListener("input",()=>{r.value=num(inp.id)});
+});
+
+/* ===== Simulador por meta ===== */
+const EXPECT=72;let chartA,chart;
+function runA(q){
+  const renda=num("a_renda"),inv=num("a_inv"),meta=num("a_meta"),pct=num("a_pct"),idade=num("a_idade"),ret=num("a_ret"),rent=num("a_rent"),gasto=num("a_gasto"),inf=num("a_inf"),saque=num("a_saque")||4;
+  const out=$("a_out");
+  if(!idade||!ret||!rent){out.innerHTML=q?"":'<div class="err">Preencha idade atual, idade de aposentadoria e rentabilidade.</div>';$("a_cw").hidden=true;return}
+  if(ret<=idade){out.innerHTML='<div class="err">A idade de aposentadoria precisa ser maior que a idade atual.</div>';$("a_cw").hidden=true;return}
+  const i=Math.pow((1+rent/100)/(1+inf/100),1/12)-1,anos=ret-idade,n=anos*12,aporte=renda*pct/100,f=Math.pow(1+i,n);
+  const fv=inv*f+(i?aporte*(f-1)/i:aporte*n),dif=fv-meta,ok=dif>=0,total=inv+aporte*n,rend=fv-total;
+  let bal=fv,acabou=null;
+  for(let m=1;m<=Math.max(0,(EXPECT-ret)*12);m++){bal=bal*(1+i)-gasto;if(bal<=0){bal=0;acabou=ret+m/12;break}}
+  let h1;
+  if(ret>=EXPECT)h1=`<div class="msg"><span class="qt">Vou deixar herança?</span>Você se aposenta depois da expectativa média de vida (${EXPECT} anos). Todo o patrimônio fica disponível.</div>`;
+  else if(acabou)h1=`<div class="msg"><span class="qt">Meu dinheiro dura até os ${EXPECT} anos?</span>Com gasto de ${brl(gasto)} por mês, seu dinheiro acaba aos <b class="bad">${acabou.toFixed(1).replace(".",",")} anos.</b></div>`;
+  else h1=`<div class="msg"><span class="qt">Vou deixar herança?</span>Você conseguirá deixar uma herança para seus filhos.<b class="good">Você poderá gastar até ${brl(gasto)} por mês e ainda deixará uma herança de ${brl(bal)}.</b></div>`;
+  const need=(meta-inv*f)*i/(f-1);
+  const h0=ok?'<div class="msg good"><span class="qt">Vou atingir minha meta?</span><b>Parabéns! Você já atingiu sua meta de aposentadoria com os investimentos atuais.</b></div>'
+    :`<div class="msg bad"><span class="qt">Vou atingir minha meta?</span><b>Com o plano atual você não atinge a meta. Para chegar lá, precisaria aportar ${brl(need)} por mês.</b></div>`;
+  const alvo=saque>0?gasto*12/(saque/100):0,sobra=fv-alvo;
+  const sum=`<p class="sumline"><span class="qt">Quanto vou acumular até me aposentar?</span>Investindo ${brl(aporte)} por mês durante ${anos} anos a ${fmtp(rent)}% ao ano${inf?` (inflação de ${fmtp(inf)}%)`:""}, você acumula ${brl(fv)} aos ${ret} anos, o suficiente para gastar até ${brl(fv*i)} por mês sem esgotar o patrimônio.</p>`;
+  out.innerHTML=`<div class="res"><h3>Resultado</h3>${sum}${h0}${h1}<div class="cards">
+  <div class="cd"><h4>Você se aposentará com</h4><div class="v">${brl(fv)}</div><small>Aportando ${brl(aporte)} por ${anos} anos.</small></div>
+  <div class="cd"><h4>Total investido</h4><div class="v">${brl(total)}</div><small>Dinheiro que saiu do seu bolso.</small></div>
+  <div class="cd"><h4>Rendimentos</h4><div class="v good">${brl(rend)}</div><small>Juros compostos (${fv?Math.round(rend/fv*100):0}% do total).</small></div>
+  <div class="cd"><h4>Deixará de herança</h4><div class="v ${bal>0?"good":"bad"}">${brl(bal)}</div><small>Baseado numa expectativa média de ${EXPECT} anos.</small></div>
+  <div class="cd"><h4>Poderá gastar por mês</h4><div class="v">${brl(fv*i)}</div><small>Para seu dinheiro nunca acabar.</small></div>
+  <div class="cd"><h4>Taxa de juros</h4><div class="v">${fmtp(rent)}% a.a.</div><small>${fmtp((i*100).toFixed(3))}% ao mês${inf?" (real, já sem inflação)":""}.</small></div>
+  <div class="cd"><h4>Regra dos ${fmtp(saque)}%</h4><div class="v">${brl(alvo)}</div><small>Patrimônio para gastar ${brl(gasto)}/mês. ${sobra>=0?"Sobram":"Faltam"} ${brl(Math.abs(sobra))}.</small></div>
+  <div class="cd"><h4>${ok?"Você passou da sua meta":"Falta para sua meta"}</h4><div class="v ${ok?"good":"bad"}">${brl(Math.abs(dif))}</div><small>${ok?"Parabéns!":"Continue investindo."}</small></div></div>
+  ${inf?'<p class="note2">Valores em reais de hoje (já descontada a inflação).</p>':""}</div>`;
+  const pts=[],ages=[];let b=inv;
+  for(let a=idade;a<=100;a++){pts.push(Math.round(b));ages.push(a);for(let m=0;m<12;m++){b=a<ret?b*(1+i)+aporte:Math.max(b*(1+i)-gasto,0)}}
+  const t=theme();$("a_cw").hidden=false;
+  chartA=mk(chartA,"chartA",ages,[{label:"Patrimônio"+(inf?" (reais de hoje)":""),data:pts,borderColor:t.d?"#E8C066":"#14284B",backgroundColor:t.d?"#E8C06622":"#B8860B22",fill:true,borderWidth:3,pointRadius:0,tension:.2}],t.tc,t.gc);
+}
+$("a_go").onclick=()=>runA();
+$("a_clr").onclick=()=>{["a_renda","a_inv","a_meta","a_pct","a_idade","a_ret","a_rent","a_gasto","a_inf","a_saque"].forEach(k=>{$(k).value="";$(k).nextElementSibling&&$(k).nextElementSibling.type==="range"&&($(k).nextElementSibling.value=$(k).nextElementSibling.min)});
+  $("a_out").innerHTML="";$("a_cw").hidden=true;if(chartA){chartA.destroy();chartA=null}};
+
+/* ===== Cenários no tempo ===== */
+function sim(rent,inf){
+  const a0=num("b_idade"),ret=num("b_ret"),men=num("b_men"),gasto=num("b_gasto"),i=(1+rent/1200)/Math.pow(1+inf/100,1/12)-1;
+  let bal=num("b_ini");const pts=[],ages=[];let acaba=null;
+  for(let a=a0;a<=100;a++){
+    pts.push(bal);ages.push(a);
+    if(a>=ret&&bal===0&&acaba===null)acaba=a;
+    for(let m=0;m<12&&a<100;m++){bal=bal*(1+i)+(a<ret?men:-gasto);if(bal<0)bal=0}
+  }
+  return {pts,ages,acaba,fim:bal};
+}
+function runB(q){
+  const a0=num("b_idade"),ret=num("b_ret"),b=num("b_rent")||4.5,inf=num("b_inf"),saque=num("b_saque")||4,men=num("b_men"),ini=num("b_ini"),gasto=num("b_gasto");
+  if(!a0||!ret){$("b_err").innerHTML=q?"":'<div class="err">Preencha idade atual e idade de aposentadoria.</div>';return}
+  if(ret<=a0){$("b_err").innerHTML='<div class="err">A idade de aposentadoria precisa ser maior que a idade atual.</div>';return}
+  $("b_err").innerHTML="";
+  const R={c:b-1,b:b,o:b+1};
+  $("r_c").textContent=fmtp(R.c);$("r_b").textContent=fmtp(R.b);$("r_o").textContent=fmtp(R.o);
+  const S={o:sim(R.o,inf),b:sim(R.b,inf),c:sim(R.c,inf)};
+  const nome={o:"Otimista",b:"Base",c:"Conservador"};
+  $("b_sum").hidden=false;
+  $("b_sum").innerHTML='<span class="qt">Até quando meu dinheiro dura em cada cenário?</span>'+["o","b","c"].map(k=>S[k].acaba
+    ?`<p>⚠️ <b>${nome[k]}</b> (${fmtp(R[k])}% a.a.): Dinheiro acaba aos ${S[k].acaba} anos</p>`
+    :`<p>✅ <b>${nome[k]}</b> (${fmtp(R[k])}% a.a.): Cobertura até os 100 anos (${brl0(S[k].fim)} no final)</p>`).join("");
+  const anos=ret-a0,total=ini+men*12*anos,alvo=saque>0?gasto*12/(saque/100):0,pico=k=>S[k].pts[anos];
+  $("b_line").hidden=false;
+  $("b_line").innerHTML=`<span class="qt">Como fica o cenário base?</span>No cenário base (${fmtp(R.b)}% a.a.), investindo ${brl0(men)} por mês durante ${anos} anos, você chega aos ${ret} anos com ${brl0(pico("b"))} e ${S.b.acaba?"o dinheiro acaba aos "+S.b.acaba+" anos":"o dinheiro dura até os 100 anos"}.`;
+  $("b_cards").innerHTML=["o","b","c"].map(k=>{const p=pico(k),sob=p-alvo;return `<div class="cd"><h4>${nome[k]} (${fmtp(R[k])}% a.a.)</h4><div class="v">${brl0(p)}</div>
+  <small>aos ${ret} anos</small><small>Investido: ${brl0(total)}<br>Rendimentos: <b class="good">${brl0(p-total)}</b></small>
+  <small>Regra dos ${fmtp(saque)}%: precisa de ${brl0(alvo)}. ${sob>=0?"Sobram":"Faltam"} ${brl0(Math.abs(sob))}.</small></div>`}).join("")+(inf?'<p class="note2" style="grid-column:1/-1">Valores em reais de hoje (já descontada a inflação).</p>':"");
+  const t=theme(),cor={o:t.d?"#E8C066":"#B8860B",b:t.d?"#9fbdf0":"#14284B",c:t.d?"#e0807d":"#9E3A38"};
+  chart=mk(chart,"chart",S.b.ages,["o","b","c"].map(k=>({label:"Cenário "+nome[k]+" ("+fmtp(R[k])+"% a.a.)",data:S[k].pts.map(Math.round),borderColor:cor[k],borderWidth:k==="b"?4:2.5,pointRadius:0,tension:.2})),t.tc,t.gc);
+}
+$("b_go").onclick=()=>runB();
+$("b_clr").onclick=()=>{["b_idade","b_ret","b_ini","b_men","b_gasto","b_rent","b_inf","b_saque"].forEach(k=>{$(k).value="";$(k).nextElementSibling&&$(k).nextElementSibling.type==="range"&&($(k).nextElementSibling.value=$(k).nextElementSibling.min)});
+  $("b_err").innerHTML="";$("b_sum").hidden=true;$("b_sum").innerHTML="";$("b_line").hidden=true;$("b_cards").innerHTML="";if(chart){chart.destroy();chart=null}};
+$("pix_cp").onclick=async()=>{const b=$("pix_cp");try{await navigator.clipboard.writeText("albertbidjeke@gmail.com");b.textContent="Chave copiada"}catch(e){b.textContent="Copie o e-mail ao lado"}setTimeout(()=>b.textContent="Copiar chave Pix",2500)};
+</script>
+</body>
+</html>
