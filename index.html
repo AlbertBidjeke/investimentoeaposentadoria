@@ -77,6 +77,7 @@ input[type=range]{padding:0;border:0;margin-top:8px;accent-color:var(--gold);hei
 .pix{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:12px 16px}
 .pix button{font:700 .9rem Calibri,Carlito,sans-serif;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:6px;padding:7px 14px;cursor:pointer}
 @media (prefers-color-scheme:dark){.pix button{background:var(--gold);color:#0b1428}}
+.hint a{color:var(--gold);font-weight:700}
 .hint{color:var(--grey);font-size:.82rem;margin-top:4px}
 .note2{color:var(--grey);font-size:.85rem;margin-top:10px}
 @media(max-width:720px){.grid,.g3{grid-template-columns:1fr}.cards .cd{flex-basis:calc(50% - 6px)}}
@@ -102,12 +103,12 @@ input[type=range]{padding:0;border:0;margin-top:8px;accent-color:var(--gold);hei
 <div class="grid">
 <div><label for="a_renda">Quanto você ganha por mês?</label><input id="a_renda" data-r="0,50000,100" type="text" inputmode="decimal" autocomplete="off" placeholder="3.000"></div>
 <div><label for="a_inv">Quanto você já tem investido?</label><input id="a_inv" data-r="0,2000000,1000" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
-<div><label for="a_meta">Com quanto de patrimônio você quer se aposentar?</label><input id="a_meta" data-r="0,10000000,10000" type="text" inputmode="decimal" autocomplete="off" placeholder="1.000.000"></div>
+<div><label for="a_meta">Com quanto de patrimônio você quer se aposentar?</label><input id="a_meta" data-r="0,10000000,10000" type="text" inputmode="decimal" autocomplete="off" placeholder="1.000.000"><div class="hint">Quanto dinheiro, se você tivesse hoje, já permitiria que você se aposentasse.</div></div>
 <div><label for="a_pct">Quantos % da sua renda você investe?</label><input id="a_pct" data-r="0,100,1" type="text" inputmode="decimal" autocomplete="off" placeholder="10"></div>
 <div><label for="a_idade">Qual sua idade atual?</label><input id="a_idade" type="text" inputmode="numeric" autocomplete="off" placeholder="30" data-r="18,80,1"></div>
 <div><label for="a_ret">Com quantos anos você deseja se aposentar?</label><input id="a_ret" type="text" inputmode="numeric" autocomplete="off" placeholder="70" data-r="40,90,1"></div>
-<div><label for="a_rent">Sua rentabilidade total anual projetada (%)</label><input id="a_rent" type="text" inputmode="decimal" autocomplete="off" placeholder="10" data-r="1,20,0.5"></div>
-<div><label for="a_gasto">Quanto você pretende gastar por mês aposentado?</label><input id="a_gasto" data-r="0,50000,100" type="text" inputmode="decimal" autocomplete="off" placeholder="4.000"></div>
+<div><label for="a_rent">Sua rentabilidade total anual projetada (%)</label><input id="a_rent" type="text" inputmode="decimal" autocomplete="off" placeholder="10" data-r="1,20,0.5"><div class="hint">Use como referência a taxa Selic, que você consulta no site do <a href="https://www.bcb.gov.br/" target="_blank" rel="noopener">Banco Central (bcb.gov.br)</a>. Preencha também a inflação abaixo para ver tudo em valores de hoje.</div></div>
+<div><label for="a_gasto">Quanto você pretende gastar por mês aposentado?</label><input id="a_gasto" data-r="0,50000,100" type="text" inputmode="decimal" autocomplete="off" placeholder="4.000"><div class="hint">Em valores de hoje: quanto você gastaria por mês se já estivesse aposentado agora.</div></div>
 <div><label for="a_inf">Inflação anual esperada (%)</label><input id="a_inf" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-r="0,10,0.5"><div class="hint"><b>Média do Brasil:</b> a inflação (IPCA) ficou perto de 5% ao ano na última década. Com 0%, os valores ficam nominais; com inflação, tudo aparece em reais de hoje.</div></div>
 <div><label for="a_saque">Taxa de retirada anual (%)</label><input id="a_saque" type="text" inputmode="decimal" autocomplete="off" placeholder="4" data-r="3,8,0.5"><div class="hint"><b>Regra dos 4%</b> (William Bengen): sacar cerca de 4% do patrimônio por ano tende a fazê-lo durar uns 30 anos, numa carteira diversificada. Em branco, usamos 4%.</div></div>
 </div>
@@ -124,7 +125,7 @@ input[type=range]{padding:0;border:0;margin-top:8px;accent-color:var(--gold);hei
 <div><label for="b_ret">Idade aposentadoria:</label><input id="b_ret" type="text" inputmode="numeric" autocomplete="off" placeholder="60" data-r="40,90,1"></div>
 <div><label for="b_ini">Aporte inicial (R$):</label><input id="b_ini" data-r="0,500000,1000" type="text" inputmode="decimal" autocomplete="off" placeholder="20.000"></div>
 <div><label for="b_men">Aporte mensal (R$):</label><input id="b_men" data-r="0,20000,100" type="text" inputmode="decimal" autocomplete="off" placeholder="1.500"></div>
-<div><label for="b_gasto">Gasto após aposentadoria (R$):</label><input id="b_gasto" data-r="0,50000,100" type="text" inputmode="decimal" autocomplete="off" placeholder="7.000"></div>
+<div><label for="b_gasto">Gasto após aposentadoria (R$):</label><input id="b_gasto" data-r="0,50000,100" type="text" inputmode="decimal" autocomplete="off" placeholder="7.000"><div class="hint">Em valores de hoje: quanto você gastaria por mês se já estivesse aposentado agora.</div></div>
 <div><label for="b_rent">Rentabilidade anual, cenário base (%):</label><input id="b_rent" type="text" inputmode="decimal" autocomplete="off" placeholder="4,5" data-r="1,15,0.5"></div>
 <div><label for="b_inf">Inflação anual esperada (%):</label><input id="b_inf" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-r="0,10,0.5"><div class="hint"><b>Média do Brasil:</b> a inflação (IPCA) ficou perto de 5% ao ano na última década. Com 0%, os valores ficam nominais; com inflação, tudo aparece em reais de hoje.</div></div>
 <div><label for="b_saque">Taxa de retirada anual (%):</label><input id="b_saque" type="text" inputmode="decimal" autocomplete="off" placeholder="4" data-r="3,8,0.5"><div class="hint"><b>Regra dos 4%</b> (William Bengen): sacar cerca de 4% do patrimônio por ano tende a fazê-lo durar uns 30 anos, numa carteira diversificada. Em branco, usamos 4%.</div></div>
@@ -143,6 +144,7 @@ input[type=range]{padding:0;border:0;margin-top:8px;accent-color:var(--gold);hei
 
 <div class="legal"><b>AVISO LEGAL E PROPÓSITO EDITORIAL</b>Estas calculadoras têm caráter estritamente educacional e não constituem recomendação personalizada de compra ou venda de valores mobiliários. Rentabilidade anual convertida em taxa mensal; aportes e retiradas no fim de cada mês, em reais nominais, a inflação informada é descontada para mostrar tudo em reais de hoje.</div>
 <footer class="foot">
+<p style="margin:0 0 6px;font:italic 1.05rem 'Libre Caslon Text',Georgia,serif;color:var(--ink)">Obrigado por usar esta ferramenta. Que ela ajude você a construir o seu futuro.</p>
 <p style="margin:0">Desenvolvido por <b>Albert Bidjeke</b></p>
 <div class="pix"><span>Gostou? Contribua via <b>Pix</b>: albertbidjeke@gmail.com</span><button id="pix_cp" type="button">Copiar chave Pix</button></div>
 </footer>
