@@ -218,6 +218,13 @@ function runA(q){
   const h0=ok?'<div class="msg good"><span class="qt">Vou atingir minha meta?</span><b>Parabéns! Você já atingiu sua meta de aposentadoria com os investimentos atuais.</b></div>'
     :`<div class="msg bad"><span class="qt">Vou atingir minha meta?</span><b>Com o plano atual você não atinge a meta. Para chegar lá, precisaria aportar ${brl(need)} por mês.</b></div>`;
   const alvo=saque>0?gasto*12/(saque/100):0,sobra=fv-alvo;
+  let metaCard;
+  if(!meta) metaCard='<div class="cd"><h4>Você atinge a meta aos</h4><div class="v">—</div><small>Informe com quanto de patrimônio quer se aposentar.</small></div>';
+  else if(inv>=meta) metaCard='<div class="cd"><h4>Você atinge a meta aos</h4><div class="v good">Já atingiu</div><small>O que você já tem investido passa da meta.</small></div>';
+  else{let b2=inv,mm=0;const lim=(100-idade)*12;while(b2<meta&&mm<lim){b2=b2*(1+i)+aporte;mm++}
+    const ageM=Math.ceil(idade+mm/12-1e-9),dif2=ret-ageM;
+    if(b2<meta) metaCard='<div class="cd"><h4>Você atinge a meta aos</h4><div class="v bad">Não atinge</div><small>Nem até os 100 anos: aumente o aporte ou a parcela investida.</small></div>';
+    else metaCard=`<div class="cd"><h4>Você atinge a meta aos</h4><div class="v ${dif2>=0?"good":"bad"}">${ageM} anos</div><small>${dif2>0?dif2+(dif2===1?" ano":" anos")+" antes do planejado.":dif2===0?"Exatamente no ano planejado.":"Depois dos "+ret+": aumente o aporte."}</small></div>`;}
   const sum=`<p class="sumline"><span class="qt">Quanto vou acumular até me aposentar?</span>Investindo ${brl(aporte)} por mês durante ${anos} anos a ${fmtp(rent)}% ao ano${inf?` (inflação de ${fmtp(inf)}%)`:""}, você acumula ${brl(fv)} aos ${ret} anos, o suficiente para gastar até ${brl(fv*i)} por mês sem esgotar o patrimônio.</p>`;
   out.innerHTML=`<div class="res"><h3>Resultado</h3>${sum}${h0}${h1}<div class="cards">
   <div class="cd"><h4>Você se aposentará com</h4><div class="v">${brl(fv)}</div><small>Aportando ${brl(aporte)} por ${anos} anos.</small></div>
@@ -225,8 +232,8 @@ function runA(q){
   <div class="cd"><h4>Rendimentos</h4><div class="v good">${brl(rend)}</div><small>Juros compostos (${fv?Math.round(rend/fv*100):0}% do total).</small></div>
   <div class="cd"><h4>Deixará de herança</h4><div class="v ${bal>0?"good":"bad"}">${brl(bal)}</div><small>Baseado numa expectativa média de ${EXPECT} anos.</small></div>
   <div class="cd"><h4>Poderá gastar por mês</h4><div class="v">${brl(fv*i)}</div><small>Para seu dinheiro nunca acabar.</small></div>
-  <div class="cd"><h4>Taxa de juros</h4><div class="v">${fmtp(rent)}% a.a.</div><small>${fmtp((i*100).toFixed(3))}% ao mês${inf?" (real, já sem inflação)":""}.</small></div>
-  <div class="cd"><h4>Regra dos ${fmtp(saque)}%</h4><div class="v">${brl(alvo)}</div><small>Patrimônio para gastar ${brl(gasto)}/mês. ${sobra>=0?"Sobram":"Faltam"} ${brl(Math.abs(sobra))}.</small></div>
+  ${metaCard}
+  <div class="cd"><h4>Regra dos ${fmtp(saque)}%</h4><div class="v">${brl(alvo)}</div><small>É o que você precisaria para gastar ${brl(gasto)}/mês sem esgotar. ${sobra>=0?"Sobram":"Faltam"} ${brl(Math.abs(sobra))}.</small></div>
   <div class="cd"><h4>${ok?"Você passou da sua meta":"Falta para sua meta"}</h4><div class="v ${ok?"good":"bad"}">${brl(Math.abs(dif))}</div><small>${ok?"Parabéns!":"Continue investindo."}</small></div></div>
   ${inssBox(renda,ret,fv*i,gasto)}
   ${inf?'<p class="note2">Valores em reais de hoje (já descontada a inflação).</p>':""}</div>`;
