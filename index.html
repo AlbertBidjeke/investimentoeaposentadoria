@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Investimento e Aposentadoria | Ferramentas do livro</title>
+<title>Investimento e Aposentadoria | Reserva de Emergência</title>
 <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#14284B;--navy2:#0b1a36;--gold:#B8860B;--gold2:#E8C066;--grey:#5A626A;--bg:#F4F6F9;--card:#fff;--ink:#14284B;--line:#d6dbe3;--brick:#9E3A38;--ok:#2f7d4f;--chart-base:#14284B;--panel:#e9eef5;
@@ -77,18 +77,22 @@ input[type=range]{padding:0;border:0;margin-top:8px;accent-color:var(--gold);hei
 .pix button{font:700 .9rem Calibri,Carlito,sans-serif;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:6px;padding:7px 14px;cursor:pointer}
 @media (prefers-color-scheme:dark){.pix button{background:var(--gold);color:#0b1428}}
 .hint a{color:var(--gold);font-weight:700}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;font:700 1rem Calibri,Carlito,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--gold)}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed="true"]{background:var(--gold);color:#0b1428}}
+.inss{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:0 8px 8px 0;padding:16px 20px}
+.inss p{margin:4px 0}
+.inss .big{font-size:1.1rem}
 .hint{color:var(--grey);font-size:.82rem;margin-top:4px}
 .note2{color:var(--grey);font-size:.85rem;margin-top:10px}
 @media(max-width:720px){.grid,.g3{grid-template-columns:1fr}.cards .cd{flex-basis:calc(50% - 6px)}}
 
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:6px}
-.tool{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:20px 22px}
-a.tool:hover,a.tool:focus-visible{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px var(--gold)}
-.tool h3{font:700 1.25rem "Libre Caslon Text",Georgia,serif;margin:0 0 6px}
-.tool p{margin:0 0 12px;color:var(--grey)}
-.tool span{font-weight:700;color:var(--gold)}
-.tool.off{opacity:.6;border-top-color:var(--line)}
-.tool.off span{color:var(--grey)}
+select{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);appearance:auto}
+select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pctrow{display:flex;align-items:center;gap:14px}.pctrow input[type=range]{flex:1;margin:0}.pctrow b{min-width:48px;text-align:right;font-size:1.05rem}
+.prog{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:10px 0 4px}.prog i{display:block;height:100%;background:var(--gold)}
+.back{display:inline-block;margin-bottom:14px;color:var(--gold);font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -96,15 +100,31 @@ a.tool:hover,a.tool:focus-visible{border-color:var(--gold);outline:none;box-shad
 <div class="kick">FERRAMENTAS DO LIVRO</div>
 <h1>INVESTIMENTO E <span>APOSENTADORIA</span></h1>
 <div class="dia"></div>
-<p>Calculadoras gratuitas para colocar o seu plano em números</p>
+<p>O alicerce antes da aposentadoria: monte a sua reserva de emergência</p>
 </header>
 <main>
-<div class="tools">
-<a class="tool" href="aposentadoria/"><h3>Aposentadoria</h3><p>Quanto você vai acumular, se atinge a sua meta e até quando o dinheiro dura em três cenários.</p><span>Abrir calculadora</span></a>
-<div class="tool off"><h3>Juros compostos</h3><p>Veja o seu dinheiro crescendo mês a mês com aportes regulares.</p><span>Em breve</span></div>
-<a class="tool" href="reserva/"><h3>Reserva de emergência</h3><p>Descubra quanto guardar e em quanto tempo completa a reserva, o alicerce antes da aposentadoria.</p><span>Abrir calculadora</span></a>
+<a class="back" href="../">‹ Todas as ferramentas</a>
+<section class="panel" id="r">
+<h2>Calculadora de Reserva de Emergência</h2>
+<p class="lead">Descubra quanto guardar e em quanto tempo você chega lá. Os valores em cinza são só exemplos.</p>
+<div class="grid">
+<div><label for="r_tipo">Tipo de emprego</label>
+<select id="r_tipo"><option value="" selected>Escolha uma opção</option><option value="pub">Funcionário público</option><option value="clt">CLT</option><option value="aut">MEI / Autônomo / Empreendedor</option></select>
+<div class="hint">Quanto menos estável a sua renda, maior a reserva: 3 meses para servidor público, 6 para CLT e 12 para autônomo.</div></div>
+<div><label for="r_custo">Custo fixo mensal</label><input id="r_custo" type="text" inputmode="decimal" autocomplete="off" placeholder="1.000" data-r="0,30000,100">
+<div class="hint">Quanto você gasta todo mês com o essencial: moradia, contas, alimentação, transporte, saúde.</div></div>
+<div><label for="r_sal">Salário mensal</label><input id="r_sal" type="text" inputmode="decimal" autocomplete="off" placeholder="5.000" data-r="0,50000,100">
+<div class="hint">O que entra na sua conta por mês, já com os descontos.</div></div>
+<div><label for="r_pct">Quanto você guarda por mês?</label>
+<div class="pctrow"><input id="r_pct" type="range" min="1" max="100" step="1" value="10" aria-label="Porcentagem do salário guardada por mês"><b id="r_pctv">10%</b></div>
+<div class="hint">Porcentagem do salário que você separa para a reserva.</div></div>
 </div>
-<div class="legal"><b>AVISO LEGAL E PROPÓSITO EDITORIAL</b>Estas calculadoras têm caráter estritamente educacional e não constituem recomendação personalizada de compra ou venda de valores mobiliários.</div>
+<div class="row"><button class="go" id="r_go">Calcular</button><button class="clear" id="r_clr">Limpar</button></div>
+<div id="r_out"></div>
+</section>
+<div class="box" style="margin-top:24px"><span class="lb">ONDE GUARDAR</span>
+<p>A reserva precisa de segurança e liquidez imediata, com rendimento próximo de 100% do CDI: Tesouro Selic (Tesouro Reserva), caixinhas ou contas remuneradas de instituições sólidas. Ela não serve para deixar você rico, e sim para impedir que um imprevisto destrua o seu patrimônio.</p></div>
+<div class="legal"><b>AVISO LEGAL E PROPÓSITO EDITORIAL</b>Esta calculadora tem caráter estritamente educacional e não constitui recomendação personalizada de compra ou venda de valores mobiliários. O tempo estimado não considera rendimentos da aplicação.</div>
 <footer class="foot">
 <p style="margin:0 0 6px;font:italic 1.05rem 'Libre Caslon Text',Georgia,serif;color:var(--ink)">Obrigado por usar esta ferramenta. Que ela ajude você a construir o seu futuro.</p>
 <p style="margin:0">Desenvolvido por <b>Albert Bidjeke</b></p>
@@ -112,7 +132,38 @@ a.tool:hover,a.tool:focus-visible{border-color:var(--gold);outline:none;box-shad
 </footer>
 </main>
 <script>
-document.getElementById("pix_cp").onclick=async()=>{const b=document.getElementById("pix_cp");try{await navigator.clipboard.writeText("albertbidjeke@gmail.com");b.textContent="Chave copiada"}catch(e){b.textContent="Copie o e-mail ao lado"}setTimeout(()=>b.textContent="Copiar chave Pix",2500)};
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num=id=>parseFloat(String($(id).value).replace(/\./g,"").replace(",","."))||0;
+const fm=v=>{const p=String(v).replace(/[^\d,]/g,"").split(",");const i=p[0].replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,".");return p.length>1?i+","+p.slice(1).join("").slice(0,2):i};
+const MESES={pub:3,clt:6,aut:12},NOME={pub:"servidor público",clt:"CLT",aut:"autônomo"};
+["r_custo","r_sal"].forEach(id=>{const e=$(id),w=document.createElement("div");w.className="mw";e.parentNode.insertBefore(w,e);w.appendChild(e);
+  const [mn,mx,st]=e.dataset.r.split(","),r=document.createElement("input");r.type="range";r.min=mn;r.max=mx;r.step=st;r.value=mn;
+  r.setAttribute("aria-label",document.querySelector(`label[for="${id}"]`).textContent);w.insertAdjacentElement("afterend",r);
+  e.addEventListener("input",()=>{e.value=fm(e.value);r.value=num(id)});r.oninput=()=>{e.value=fm(String(r.value));calc(1)}});
+$("r_pct").oninput=()=>{$("r_pctv").textContent=$("r_pct").value+"%";calc(1)};
+$("r_tipo").onchange=()=>calc(1);
+const tempo=m=>{const a=Math.floor(m/12),r=m%12;return (a?a+(a===1?" ano":" anos"):"")+(a&&r?" e ":"")+(r?r+(r===1?" mês":" meses"):"")||"0 meses"};
+function calc(q){
+  const tipo=$("r_tipo").value,custo=num("r_custo"),sal=num("r_sal"),pct=+$("r_pct").value,out=$("r_out");
+  if(!tipo||!custo||!sal){out.innerHTML=q?"":'<div class="err">Escolha o tipo de emprego e preencha o custo fixo e o salário.</div>';return}
+  const meses=MESES[tipo],reserva=custo*meses,guarda=sal*pct/100,n=Math.ceil(reserva/guarda),sobra=sal-custo;
+  const aviso=guarda>sobra?`<div class="msg bad"><span class="qt">Esse valor cabe no seu orçamento?</span><b>Você quer guardar ${brl(guarda)}, mas depois do custo fixo sobram só ${brl(Math.max(sobra,0))} por mês.</b> Reveja o custo fixo ou a porcentagem guardada.</div>`:"";
+  const marcos=[3,6,12].filter(x=>x<=meses).map(x=>{const v=custo*x,t=Math.ceil(v/guarda);return `<p style="margin:6px 0">${x} meses de custo (${brl(v)}): <b>${tempo(t)}</b></p>`}).join("");
+  out.innerHTML=`<div class="res"><h3>Resultado</h3>
+  <p class="sumline"><span class="qt">Quanto preciso guardar?</span>Como ${NOME[tipo]}, o ideal é ter ${meses} meses do seu custo fixo: <b>${brl(reserva)}</b>. Guardando ${brl(guarda)} por mês (${pct}% do salário), você completa a reserva em <b>${tempo(n)}</b>.</p>
+  ${aviso}
+  <div class="cards">
+  <div class="cd"><h4>Reserva ideal</h4><div class="v">${brl(reserva)}</div><small>${meses} meses do seu custo fixo.</small></div>
+  <div class="cd"><h4>Você guarda por mês</h4><div class="v">${brl(guarda)}</div><small>${pct}% do seu salário.</small></div>
+  <div class="cd"><h4>Tempo para completar</h4><div class="v good">${tempo(n)}</div><small>${n} ${n===1?"depósito mensal":"depósitos mensais"}.</small></div>
+  <div class="cd"><h4>Custo fixo x salário</h4><div class="v ${custo/sal>.7?"bad":""}">${Math.round(custo/sal*100)}%</div><small>Do salário vai para o essencial.</small></div>
+  </div>
+  <div class="msg" style="margin-top:14px"><span class="qt">Em quanto tempo eu chego lá?</span>${marcos}</div></div>`;
+}
+$("r_go").onclick=()=>calc();
+$("r_clr").onclick=()=>{$("r_tipo").value="";["r_custo","r_sal"].forEach(id=>{$(id).value="";$(id).closest(".mw").nextElementSibling.value=0});$("r_pct").value=10;$("r_pctv").textContent="10%";$("r_out").innerHTML=""};
+$("pix_cp").onclick=async()=>{const b=$("pix_cp");try{await navigator.clipboard.writeText("albertbidjeke@gmail.com");b.textContent="Chave copiada"}catch(e){b.textContent="Copie o e-mail ao lado"}setTimeout(()=>b.textContent="Copiar chave Pix",2500)};
 </script>
 </body>
 </html>
