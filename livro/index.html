@@ -263,9 +263,9 @@ footer p{max-width:62ch;margin:0}
       <div class="bar"><div class="bl">2026</div><div class="track"><div class="fill now" id="fnow" style="width:13.16%"></div><div class="lost" id="flost" style="width:86.84%"><span id="vlost">−R$ 86,84</span></div></div><div class="nowv" id="vnow">R$ 13,16</div></div>
       <p class="iout" id="iout">Os seus <b>R$ 100,00</b> de 1994 compram hoje o que <b>R$ 13,16</b> compravam na época. A inflação levou <b>R$ 86,84</b>.</p>
       <div class="ih2"><b>E o contrário?</b><span>Quanto custa hoje o que esse valor comprava em 1994</span></div>
-      <div class="bar"><div class="bl">1994</div><div class="track"><div class="fill full" id="c94" style="width:13.16%"></div></div><div class="nowv sm" id="vc94">R$ 100,00</div></div>
-      <div class="bar"><div class="bl">2026</div><div class="track"><div class="fill cost" style="width:100%"><span id="vc26in"></span></div></div><div class="nowv red" id="vc26">R$ 759,88</div></div>
-      <p class="iout" id="iout2">O que custava <b>R$ 100,00</b> em 1994 custa hoje <b>R$ 759,88</b>. Mais de 7 vezes o preço.</p>
+      <div class="bar"><div class="bl">1994</div><div class="track"><div class="fill full" id="c94" style="width:11.24%"></div></div><div class="nowv sm" id="vc94">R$ 100,00</div></div>
+      <div class="bar"><div class="bl">2026</div><div class="track"><div class="fill cost" style="width:100%"><span id="vc26in"></span></div></div><div class="nowv red" id="vc26">R$ 890,00</div></div>
+      <p class="iout" id="iout2">O que custava <b>R$ 100,00</b> em 1994 custa hoje <b>R$ 890,00</b>. Quase 9 vezes o preço.</p>
       <p class="isrc">Fonte: Capítulo 2 do livro, com base no IPCA de 1994 a 2026.</p>
     </div>
   </div>
@@ -414,7 +414,7 @@ const upd=v=>{v=Math.max(0,Math.min(1e9,+v||0));const n=v*K,l=v-n;
 $('v94').textContent=fm(v);$('vnow').textContent=fm(n);$('vlost').textContent='−'+fm(l);
 $('fnow').style.width='0%';$('flost').style.width='100%';
 requestAnimationFrame(()=>requestAnimationFrame(()=>{$('fnow').style.width=(K*100)+'%';$('flost').style.width=((1-K)*100)+'%'}));
-const c=v/K;$('vc94').textContent=fm(v);$('vc26').textContent=fm(c);$('c94').style.width='0%';requestAnimationFrame(()=>requestAnimationFrame(()=>{$('c94').style.width=(K*100)+'%'}));$('iout2').innerHTML='O que custava <b>'+fm(v)+'</b> em 1994 custa hoje <b>'+fm(c)+'</b>. Mais de 7 vezes o preço.';
+const c=v*8.9;$('vc94').textContent=fm(v);$('vc26').textContent=fm(c);$('c94').style.width='0%';requestAnimationFrame(()=>requestAnimationFrame(()=>{$('c94').style.width=(100/8.9)+'%'}));$('iout2').innerHTML='O que custava <b>'+fm(v)+'</b> em 1994 custa hoje <b>'+fm(c)+'</b>. Quase 9 vezes o preço.';
 $('iout').innerHTML='Os seus <b>'+fm(v)+'</b> de 1994 compram hoje o que <b>'+fm(n)+'</b> compravam na época. A inflação levou <b>'+fm(l)+'</b>.'};
 bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));inp.value=b.dataset.v;upd(b.dataset.v)}));
 inp.addEventListener('input',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===inp.value?'true':'false'));upd(inp.value)});
