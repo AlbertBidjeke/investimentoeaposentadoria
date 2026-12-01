@@ -189,6 +189,26 @@ nav a.l{text-decoration:none;font-size:15px;color:#cfd6ea}nav a.l:hover{color:#f
 .res3 span{display:block;font-size:12.5px;color:var(--mute)}
 .res3 b{font:900 clamp(16px,2vw,20px)/1.2 Archivo,sans-serif;white-space:nowrap}
 .res3 .red{color:light-dark(#9e3a38,#f0a3a0)}.res3 .gold{color:var(--gold)}
+.bh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 16px;flex-wrap:wrap;margin-bottom:16px}
+.bh>div:first-child b{display:block;font:900 24px/1.1 Archivo,sans-serif}.bh>div:first-child span{font-size:14px;color:var(--mute)}
+.bd{text-align:end}.bd span{display:block;font-size:12.5px;color:var(--mute)}.bd b{font:900 clamp(28px,3.4vw,36px)/1 Archivo,sans-serif;color:var(--gold);white-space:nowrap}
+.chg{margin-bottom:12px}.cl{font-size:13px;color:var(--mute);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;padding:8px 14px;border-radius:999px;border:0;background:light-dark(#f2efe6,#16285a);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);color:var(--gold2)}
+.chips button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.oth{display:block;margin-top:8px;max-width:200px}.oth[hidden]{display:none}
+.oth input{width:100%;font:600 16px Inter,sans-serif;padding:10px 12px 10px 40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.fig2{position:relative;height:240px;margin-top:10px;touch-action:pan-y}.fig2 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.35;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.tip b{display:block;color:var(--gold2);font-size:13.5px}.tip i{font-style:normal;color:#f0a3a0}.tip[hidden]{display:none}
+.lg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13.5px;color:var(--mute);margin-top:8px}.lg b{color:var(--ink);white-space:nowrap}
+.li{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-inline-end:6px}.li.g{border-color:var(--gold)}.li.r{border-color:#b44a47;border-top-style:dashed}
+.adv{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:14px;color:var(--mute)}
+.adv summary{cursor:pointer;font:600 14px Inter,sans-serif;padding:6px 0;color:var(--ink)}
+.adv label{display:flex;flex-direction:column;gap:4px;margin-top:8px}.adv b{color:var(--ink)}.adv input{accent-color:var(--gold);height:28px}
+.adv summary{padding:8px 28px 8px 0;font:600 14px Inter,sans-serif}.adv summary::after{top:4px;font-size:22px}.adv{border-bottom:0}
+@media(max-width:480px){.bd{text-align:start}.chips button{padding:8px 10px;font-size:13.5px}.infl{padding:18px 16px}}
 /* author */
 .author{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:960px;margin:0 auto}
 .mono{width:clamp(110px,14vw,160px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#22397a,var(--navy));display:grid;place-items:center;box-shadow:0 0 0 4px var(--gold),0 0 0 8px color-mix(in srgb,var(--gold) 25%,transparent)}
@@ -265,20 +285,19 @@ footer p{max-width:62ch;margin:0}
       <div class="stats2"><div class="stat"><b>−87%</b>do poder de compra do real em 32 anos</div><div class="stat"><b>R$ 100</b>por mês já é o suficiente para começar</div></div>
     </div>
     <div class="infl" id="infl">
-      <div class="ih"><b>Parado ou investido?</b><span>O que acontece com o seu dinheiro, em poder de compra de hoje</span></div>
-      <div class="cg">
-        <label>Valor guardado<span class="mw2"><span>R$</span><input id="cv" type="number" inputmode="decimal" min="0" step="100" value="10000"></span></label>
-        <label>Prazo: <b id="tP">30 anos</b><input id="cP" type="range" min="5" max="40" step="1" value="30"></label>
+      <div class="bh"><div><b>Parado ou investido?</b><span>Escolha e veja a diferença</span></div><div class="bd"><span>Você deixa de ganhar</span><b id="oD">R$ 29.764</b></div></div>
+      <div class="chg"><div class="cl">Quanto você tem guardado</div><div class="chips" id="chV" role="group" aria-label="Valor guardado">
+        <button type="button" data-v="1000">R$ 1 mil</button><button type="button" data-v="10000" aria-pressed="true">R$ 10 mil</button><button type="button" data-v="50000">R$ 50 mil</button><button type="button" data-v="other">Outro</button></div>
+        <span class="mw2 oth" id="othW" hidden><span>R$</span><input id="cv" type="number" inputmode="decimal" min="0" step="100" value="10000" aria-label="Outro valor"></span></div>
+      <div class="chg"><div class="cl">Por quanto tempo</div><div class="chips" id="chT" role="group" aria-label="Prazo">
+        <button type="button" data-v="10">10 anos</button><button type="button" data-v="20">20 anos</button><button type="button" data-v="30" aria-pressed="true">30 anos</button><button type="button" data-v="40">40 anos</button></div></div>
+      <div class="fig2" id="fig2"><svg id="cs" role="img" aria-label="Gráfico comparando dinheiro parado e investido ao longo do tempo"></svg><div class="tip" id="tip" hidden></div></div>
+      <div class="lg"><span><i class="li g"></i>Investido: <b id="oI">R$ 32.434</b></span><span><i class="li r"></i>Parado: <b id="oP">R$ 2.670</b></span></div>
+      <details class="adv"><summary>Ajustar as taxas</summary>
         <label>Inflação média: <b id="tI">4,5% a.a.</b><input id="cI" type="range" min="2" max="10" step="0.5" value="4.5"></label>
         <label>Ganho real investindo: <b id="tR">4% a.a.</b><input id="cR" type="range" min="1" max="8" step="0.5" value="4"></label>
-      </div>
-      <div class="fig2"><svg id="cs" role="img" aria-label="Gráfico comparando dinheiro parado e investido ao longo do tempo"></svg></div>
-      <div class="res3">
-        <div><span>Parado</span><b class="red" id="oP">R$ 2.670</b></div>
-        <div><span>Investido</span><b class="gold" id="oI">R$ 32.434</b></div>
-        <div><span>Você deixa de ganhar</span><b id="oD">R$ 29.764</b></div>
-      </div>
-      <p class="isrc">Simulação educacional com taxas constantes, em valores de hoje. Não é promessa de rentabilidade.</p>
+      </details>
+      <p class="isrc">Simulação educacional com taxas constantes, em valores de hoje. Investido: rende a inflação mais o ganho real. Parado: perde a inflação. Não é promessa de rentabilidade.</p>
     </div>
   </div>
 </div></section>
@@ -420,17 +439,28 @@ const faq=[
   ['Ficou com outra dúvida?','Escreva para albertbidjeke@gmail.com. Eu mesmo respondo.']
 ];
 {const st=document.getElementById('sticky'),hero=document.getElementById('topo'),off=document.getElementById('comprar');let a=false,b=false;const set=()=>{const on=a&&!b;st.classList.toggle('on',on);st.setAttribute('aria-hidden',on?'false':'true');st.querySelector('a').tabIndex=on?0:-1};if('IntersectionObserver' in window){const io1=new IntersectionObserver(e=>{a=!e[0].isIntersecting;set()});io1.observe(hero);const io2=new IntersectionObserver(e=>{b=e[0].isIntersecting;set()});io2.observe(off)}}
-{const $=id=>document.getElementById(id),cs=$('cs'),f0=v=>'R$ '+Math.round(v).toLocaleString('pt-BR'),pc=v=>(+v).toLocaleString('pt-BR')+'% a.a.';
-const st={};const read=()=>{st.v=Math.max(0,+$('cv').value||0);st.t=+$('cP').value;st.i=+$('cI').value/100;st.r=+$('cR').value/100;$('tP').textContent=st.t+' anos';$('tI').textContent=pc($('cI').value);$('tR').textContent=pc($('cR').value)};
-const draw=()=>{const W=cs.clientWidth,H=cs.clientHeight;if(!W)return;const L=W<420?36:46,R=10,T=26,B=24,v=st.v,n=st.t;
-const pv=t=>v/Math.pow(1+st.i,t),iv=t=>v*Math.pow(1+st.r,t),mx=Math.max(iv(n),v)*1.08||1;
-const x=t=>L+(W-L-R)*t/n,y=q=>T+(H-T-B)*(1-q/mx);let a='',b='';for(let t=0;t<=n;t++){a+=x(t).toFixed(1)+','+y(pv(t)).toFixed(1)+' ';b+=x(t).toFixed(1)+','+y(iv(t)).toFixed(1)+' '}
-const rev=a.trim().split(' ').reverse().join(' ');let g='';for(let k=0;k<=4;k++){const q=mx/1.08*k/4,yy=y(q).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L-6}" y="${+yy+4}" font-size="11" text-anchor="end" fill="var(--mute)">${q>=1e6?(q/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':Math.round(q/1000)+' mil'}</text>`}
-const tk=W<420?[0,n]:[0,Math.round(n/3),Math.round(2*n/3),n];g+=tk.map((t,i)=>`<text x="${x(t)}" y="${H-6}" font-size="11" text-anchor="${i==0?'start':i==tk.length-1?'end':'middle'}" fill="var(--mute)">${t==0?'hoje':t+' anos'}</text>`).join('');
-const xm=x(n*.55),ym=(y(pv(n*.55))+y(iv(n*.55)))/2;
-cs.innerHTML=g+`<polygon points="${b} ${rev}" fill="var(--gold)" fill-opacity=".14"/><polyline points="${b}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round"/><polyline points="${a}" fill="none" stroke="#b44a47" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(n)}" cy="${y(iv(n))}" r="5" fill="var(--gold)"/><circle cx="${x(n)}" cy="${y(pv(n))}" r="5" fill="#b44a47"/>`+(W>380?`<text x="${xm}" y="${ym+4}" font-size="12.5" text-anchor="middle" fill="var(--mute)">o que você deixa de ganhar</text>`:'');
-$('oP').textContent=f0(pv(n));$('oI').textContent=f0(iv(n));$('oD').textContent=f0(iv(n)-pv(n))};
-['cv','cP','cI','cR'].forEach(id=>$(id).addEventListener('input',()=>{read();draw()}));read();const ro=new ResizeObserver(draw);ro.observe(cs)}
+{const $=id=>document.getElementById(id),cs=$('cs'),tip=$('tip'),f0=v=>'R$ '+Math.round(v).toLocaleString('pt-BR'),pc=v=>(+v).toLocaleString('pt-BR')+'% a.a.';
+const st={v:10000,t:30,i:.045,r:.04};let G=null;
+const pv=t=>st.v/Math.pow(1+st.i,t),iv=t=>st.v*Math.pow(1+st.r,t);
+const draw=()=>{const W=cs.clientWidth,H=cs.clientHeight;if(!W)return;const L=W<420?40:48,R=10,T=12,B=24,n=st.t,mx=Math.max(iv(n),st.v)*1.08||1;
+const x=t=>L+(W-L-R)*t/n,y=q=>T+(H-T-B)*(1-q/mx);G={x,y,n,L,R,W,H};let a='',b='';for(let t=0;t<=n;t++){a+=x(t).toFixed(1)+','+y(pv(t)).toFixed(1)+' ';b+=x(t).toFixed(1)+','+y(iv(t)).toFixed(1)+' '}
+const rev=a.trim().split(' ').reverse().join(' ');let g='';const top=mx/1.08;for(let k=0;k<=3;k++){const q=top*k/3,yy=y(q).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L-6}" y="${+yy+4}" font-size="11" text-anchor="end" fill="var(--mute)">${q>=1e6?(q/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':Math.round(q/1000)+' mil'}</text>`}
+g+=`<text x="${L}" y="${H-6}" font-size="11" fill="var(--mute)">hoje</text><text x="${W-R}" y="${H-6}" font-size="11" text-anchor="end" fill="var(--mute)">${n} anos</text>`;
+cs.innerHTML=g+`<polygon points="${b} ${rev}" fill="var(--gold)" fill-opacity=".12"/><polyline points="${b}" fill="none" stroke="var(--gold)" stroke-width="3.5" stroke-linejoin="round"/><polyline points="${a}" fill="none" stroke="#b44a47" stroke-width="3.5" stroke-dasharray="7 5"/><g id="hv"></g>`;
+$('oP').textContent=f0(pv(n));$('oI').textContent=f0(iv(n));$('oD').textContent=f0(iv(n)-pv(n));show(Math.round(n*2/3))};
+const show=t=>{if(!G)return;const{x,y,W}=G,hv=$('hv');if(!hv)return;const X=x(t),Yi=y(iv(t)),Yp=y(pv(t));
+hv.innerHTML=`<line x1="${X}" x2="${X}" y1="${Yi}" y2="${Yp}" stroke="var(--ink)" stroke-dasharray="3 3"/><circle cx="${X}" cy="${Yi}" r="5.5" fill="var(--gold)" stroke="var(--card)" stroke-width="2"/><circle cx="${X}" cy="${Yp}" r="5.5" fill="#b44a47" stroke="var(--card)" stroke-width="2"/>`;
+tip.hidden=false;tip.innerHTML=`${t==0?'Hoje':'Em '+t+(t==1?' ano':' anos')}<b>${f0(iv(t))} investido</b><i>${f0(pv(t))} parado</i>`;
+const tw=tip.offsetWidth;let left=X+12;if(left+tw>W)left=X-12-tw;tip.style.left=Math.max(0,left)+'px';tip.style.top=Math.max(0,Yi-6)+'px'};
+const pick=e=>{if(!G)return;const r=cs.getBoundingClientRect(),px=e.clientX-r.left;const t=Math.round((px-G.L)/(G.W-G.L-G.R)*G.n);show(Math.max(0,Math.min(G.n,t)))};
+$('fig2').addEventListener('pointermove',pick);$('fig2').addEventListener('pointerdown',pick);
+const grp=(id,fn)=>{const bs=[...$(id).querySelectorAll('button')];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));fn(b.dataset.v)}))};
+grp('chV',v=>{if(v==='other'){$('othW').hidden=false;$('cv').focus();st.v=Math.max(0,+$('cv').value||0)}else{$('othW').hidden=true;st.v=+v;$('cv').value=v}draw()});
+grp('chT',v=>{st.t=+v;draw()});
+$('cv').addEventListener('input',()=>{st.v=Math.max(0,Math.min(1e10,+$('cv').value||0));draw()});
+$('cI').addEventListener('input',()=>{st.i=+$('cI').value/100;$('tI').textContent=pc($('cI').value);draw()});
+$('cR').addEventListener('input',()=>{st.r=+$('cR').value/100;$('tR').textContent=pc($('cR').value);draw()});
+const ro=new ResizeObserver(draw);ro.observe(cs)}
 document.getElementById('faqList').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 }
 </script>
