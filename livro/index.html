@@ -171,10 +171,13 @@ nav a.l{text-decoration:none;font-size:15px;color:#cfd6ea}nav a.l:hover{color:#f
 .fill.full{background:linear-gradient(90deg,#16285a,#2a4590)}
 .fill.now{background:linear-gradient(90deg,var(--gold),var(--gold2));padding:0}
 .lost{height:100%;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,light-dark(#f6dcd8,#3a1f25) 0 8px,light-dark(#fbeae7,#2c1820) 8px 16px);color:light-dark(#9e3a38,#f0a3a0);font:700 14px Inter,sans-serif;white-space:nowrap;transition:width .8s cubic-bezier(.2,.8,.2,1)}
-.nowv{font:900 20px Archivo,sans-serif;color:var(--gold);white-space:nowrap;width:6.2em;text-align:end}@media(max-width:480px){.nowv{font-size:17px;width:5.6em}}
+.nowv{font:900 20px Archivo,sans-serif;color:var(--gold);white-space:nowrap;width:118px;text-align:end}@media(max-width:480px){.nowv{font-size:16px;width:96px}.nowv.sm{font-size:15px}}
 .iout{margin:14px 0 4px;font-size:16px}.iout b{white-space:nowrap}
 .isrc{font-size:13px;color:var(--mute);margin:0}
 @media(prefers-reduced-motion:reduce){.fill,.lost{transition:none}}
+.ih2{margin:22px 0 12px;padding-top:18px;border-top:1px dashed var(--line)}.ih2 b{display:block;font:900 19px/1.1 Archivo,sans-serif}.ih2 span{font-size:14px;color:var(--mute)}
+.nowv.sm{color:var(--ink);font-size:17px}.nowv.red{color:light-dark(#9e3a38,#f0a3a0)}
+.fill.cost{background:repeating-linear-gradient(135deg,#9e3a38 0 10px,#b44a47 10px 20px)}
 /* author */
 .author{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:960px;margin:0 auto}
 .mono{width:clamp(110px,14vw,160px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#22397a,var(--navy));display:grid;place-items:center;box-shadow:0 0 0 4px var(--gold),0 0 0 8px color-mix(in srgb,var(--gold) 25%,transparent)}
@@ -259,6 +262,10 @@ footer p{max-width:62ch;margin:0}
       <div class="bar"><div class="bl">1994</div><div class="track"><div class="fill full" style="width:100%"><span id="v94">R$ 100,00</span></div></div><div class="nowv" aria-hidden="true"></div></div>
       <div class="bar"><div class="bl">2026</div><div class="track"><div class="fill now" id="fnow" style="width:13.16%"></div><div class="lost" id="flost" style="width:86.84%"><span id="vlost">−R$ 86,84</span></div></div><div class="nowv" id="vnow">R$ 13,16</div></div>
       <p class="iout" id="iout">Os seus <b>R$ 100,00</b> de 1994 compram hoje o que <b>R$ 13,16</b> compravam na época. A inflação levou <b>R$ 86,84</b>.</p>
+      <div class="ih2"><b>E o contrário?</b><span>Quanto custa hoje o que esse valor comprava em 1994</span></div>
+      <div class="bar"><div class="bl">1994</div><div class="track"><div class="fill full" id="c94" style="width:13.16%"></div></div><div class="nowv sm" id="vc94">R$ 100,00</div></div>
+      <div class="bar"><div class="bl">2026</div><div class="track"><div class="fill cost" style="width:100%"><span id="vc26in"></span></div></div><div class="nowv red" id="vc26">R$ 759,88</div></div>
+      <p class="iout" id="iout2">O que custava <b>R$ 100,00</b> em 1994 custa hoje <b>R$ 759,88</b>. Mais de 7 vezes o preço.</p>
       <p class="isrc">Fonte: Capítulo 2 do livro, com base no IPCA de 1994 a 2026.</p>
     </div>
   </div>
@@ -407,6 +414,7 @@ const upd=v=>{v=Math.max(0,Math.min(1e9,+v||0));const n=v*K,l=v-n;
 $('v94').textContent=fm(v);$('vnow').textContent=fm(n);$('vlost').textContent='−'+fm(l);
 $('fnow').style.width='0%';$('flost').style.width='100%';
 requestAnimationFrame(()=>requestAnimationFrame(()=>{$('fnow').style.width=(K*100)+'%';$('flost').style.width=((1-K)*100)+'%'}));
+const c=v/K;$('vc94').textContent=fm(v);$('vc26').textContent=fm(c);$('c94').style.width='0%';requestAnimationFrame(()=>requestAnimationFrame(()=>{$('c94').style.width=(K*100)+'%'}));$('iout2').innerHTML='O que custava <b>'+fm(v)+'</b> em 1994 custa hoje <b>'+fm(c)+'</b>. Mais de 7 vezes o preço.';
 $('iout').innerHTML='Os seus <b>'+fm(v)+'</b> de 1994 compram hoje o que <b>'+fm(n)+'</b> compravam na época. A inflação levou <b>'+fm(l)+'</b>.'};
 bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));inp.value=b.dataset.v;upd(b.dataset.v)}));
 inp.addEventListener('input',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===inp.value?'true':'false'));upd(inp.value)});
