@@ -130,7 +130,7 @@ nav a.l{text-decoration:none;font-size:15px;color:#cfd6ea}nav a.l:hover{color:#f
 .trust svg{width:30px;height:30px;flex:none;stroke:var(--gold2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .trust b{display:block;color:#fff;font-size:15px}
 @media(max-width:860px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.infl{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 30px 60px -40px rgba(15,29,64,.6);transform:rotate(1.2deg)}
+.infl-old{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 30px 60px -40px rgba(15,29,64,.6);transform:rotate(1.2deg)}
 .infl img{display:block;width:100%;height:auto;border-radius:10px}
 .infl figcaption{font-size:14px;color:var(--mute);padding:12px 4px 2px}
 .stats2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:8px}
@@ -155,6 +155,26 @@ nav a.l{text-decoration:none;font-size:15px;color:#cfd6ea}nav a.l:hover{color:#f
 .sticky.on{transform:none}
 @media(max-width:760px){.sticky{display:flex}footer{padding-bottom:96px}}
 @media(prefers-reduced-motion:reduce){.sticky,.pages img{transition:none}}
+.infl{align-self:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 30px 60px -40px rgba(15,29,64,.6)}
+.ih b{display:block;font:900 24px/1.1 Archivo,sans-serif}.ih span{font-size:14px;color:var(--mute)}
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 12px}
+.notes button{min-height:44px;padding:8px 4px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 16px Archivo,sans-serif;cursor:pointer}
+.notes button[aria-pressed=true]{background:var(--navy);border-color:var(--gold);color:var(--gold2)}
+.notes button:focus-visible,.own input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.own{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:18px}
+.mw2{position:relative;display:inline-block}.mw2 span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--mute)}
+.own input{width:150px;font:600 16px Inter,sans-serif;padding:10px 12px 10px 40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.bar{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;margin-bottom:12px}
+.bl{font:700 15px Archivo,sans-serif;color:var(--mute)}
+.track{display:flex;height:46px;border-radius:10px;overflow:hidden;background:light-dark(#eef1f8,#0a1226)}
+.fill{height:100%;display:flex;align-items:center;padding-inline:12px;color:#fff;font:700 15px Archivo,sans-serif;white-space:nowrap;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.fill.full{background:linear-gradient(90deg,#16285a,#2a4590)}
+.fill.now{background:linear-gradient(90deg,var(--gold),var(--gold2));padding:0}
+.lost{height:100%;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,light-dark(#f6dcd8,#3a1f25) 0 8px,light-dark(#fbeae7,#2c1820) 8px 16px);color:light-dark(#9e3a38,#f0a3a0);font:700 14px Inter,sans-serif;white-space:nowrap;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.nowv{font:900 20px Archivo,sans-serif;color:var(--gold);white-space:nowrap;width:6.2em;text-align:end}@media(max-width:480px){.nowv{font-size:17px;width:5.6em}}
+.iout{margin:14px 0 4px;font-size:16px}.iout b{white-space:nowrap}
+.isrc{font-size:13px;color:var(--mute);margin:0}
+@media(prefers-reduced-motion:reduce){.fill,.lost{transition:none}}
 /* author */
 .author{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:960px;margin:0 auto}
 .mono{width:clamp(110px,14vw,160px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#22397a,var(--navy));display:grid;place-items:center;box-shadow:0 0 0 4px var(--gold),0 0 0 8px color-mix(in srgb,var(--gold) 25%,transparent)}
@@ -230,7 +250,17 @@ footer p{max-width:62ch;margin:0}
       <p class="quote serif">Poupar não é o que sobra depois de gastar; é o primeiro compromisso do mês com o seu “eu do futuro”.</p>
       <div class="stats2"><div class="stat"><b>−87%</b>do poder de compra do real em 32 anos</div><div class="stat"><b>R$ 100</b>por mês já é o suficiente para começar</div></div>
     </div>
-    <figure class="infl"><img src="inflacao.jpg" width="560" height="700" loading="lazy" alt="Infográfico do livro: o poder de compra das cédulas de 1994 em valores de 2026. Uma nota de 100 reais vale hoje 13,16 reais."><figcaption>Uma nota de R$ 100 de 1994 compra hoje o que R$ 13,16 compravam na época. Dinheiro parado perde valor todos os dias.</figcaption></figure>
+    <div class="infl" id="infl">
+      <div class="ih"><b>O poder da inflação</b><span>Quanto vale hoje, em poder de compra, o dinheiro de 1994</span></div>
+      <div class="notes" role="group" aria-label="Escolha uma cédula de 1994">
+        <button type="button" data-v="10">R$ 10</button><button type="button" data-v="20">R$ 20</button><button type="button" data-v="50">R$ 50</button><button type="button" data-v="100" aria-pressed="true">R$ 100</button>
+      </div>
+      <label class="own" for="ival">Ou digite um valor<span class="mw2"><span>R$</span><input id="ival" type="number" inputmode="decimal" min="1" step="1" value="100"></span></label>
+      <div class="bar"><div class="bl">1994</div><div class="track"><div class="fill full" style="width:100%"><span id="v94">R$ 100,00</span></div></div><div class="nowv" aria-hidden="true"></div></div>
+      <div class="bar"><div class="bl">2026</div><div class="track"><div class="fill now" id="fnow" style="width:13.16%"></div><div class="lost" id="flost" style="width:86.84%"><span id="vlost">−R$ 86,84</span></div></div><div class="nowv" id="vnow">R$ 13,16</div></div>
+      <p class="iout" id="iout">Os seus <b>R$ 100,00</b> de 1994 compram hoje o que <b>R$ 13,16</b> compravam na época. A inflação levou <b>R$ 86,84</b>.</p>
+      <p class="isrc">Fonte: Capítulo 2 do livro, com base no IPCA de 1994 a 2026.</p>
+    </div>
   </div>
 </div></section>
 
@@ -371,6 +401,16 @@ const faq=[
   ['Ficou com outra dúvida?','Escreva para albertbidjeke@gmail.com. Eu mesmo respondo.']
 ];
 {const st=document.getElementById('sticky'),hero=document.getElementById('topo'),off=document.getElementById('comprar');let a=false,b=false;const set=()=>{const on=a&&!b;st.classList.toggle('on',on);st.setAttribute('aria-hidden',on?'false':'true');st.querySelector('a').tabIndex=on?0:-1};if('IntersectionObserver' in window){const io1=new IntersectionObserver(e=>{a=!e[0].isIntersecting;set()});io1.observe(hero);const io2=new IntersectionObserver(e=>{b=e[0].isIntersecting;set()});io2.observe(off)}}
+{const K=0.1316,fm=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const $=id=>document.getElementById(id),inp=$('ival'),bs=[...document.querySelectorAll('.notes button')];
+const upd=v=>{v=Math.max(0,Math.min(1e9,+v||0));const n=v*K,l=v-n;
+$('v94').textContent=fm(v);$('vnow').textContent=fm(n);$('vlost').textContent='−'+fm(l);
+$('fnow').style.width='0%';$('flost').style.width='100%';
+requestAnimationFrame(()=>requestAnimationFrame(()=>{$('fnow').style.width=(K*100)+'%';$('flost').style.width=((1-K)*100)+'%'}));
+$('iout').innerHTML='Os seus <b>'+fm(v)+'</b> de 1994 compram hoje o que <b>'+fm(n)+'</b> compravam na época. A inflação levou <b>'+fm(l)+'</b>.'};
+bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));inp.value=b.dataset.v;upd(b.dataset.v)}));
+inp.addEventListener('input',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===inp.value?'true':'false'));upd(inp.value)});
+if('IntersectionObserver' in window){const io3=new IntersectionObserver(e=>{if(e[0].isIntersecting){upd(inp.value);io3.disconnect()}},{threshold:.4});io3.observe($('infl'))}}
 document.getElementById('faqList').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 }
 </script>
