@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investimento e Aposentadoria</title>
-<meta name="description" content="Um sistema para não depender do INSS. Ebook de Albert Bidjeke com 3 carteiras de ETFs, simulador e 2 bônus. R$ 40.">
+<meta name="description" content="Um sistema para não depender do INSS. O livro de Albert Bidjeke para construir sua aposentadoria com ETFs, a partir de R$ 100 por mês.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Lora:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -119,6 +119,11 @@ nav a.l{text-decoration:none;font-size:15px;color:#cfd6ea}nav a.l:hover{color:#f
 @media(max-width:900px){.tl7{grid-template-columns:1fr;gap:0}.tl7::before{top:10px;bottom:10px;inset-inline:22px auto;width:2px;height:auto}.tl7 li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;text-align:start;padding:8px 0 16px}.tl7 .d{margin:0}}
 @media(prefers-reduced-motion:reduce){.ch{transition:none}}
 @media(min-width:1100px){.chs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.fit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.fitl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fitl li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:500}
+.fitl li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-size:14px;font-weight:700}
+@media(max-width:820px){.fit{grid-template-columns:1fr}}
 /* author */
 .author{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:960px;margin:0 auto}
 .mono{width:clamp(110px,14vw,160px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#22397a,var(--navy));display:grid;place-items:center;box-shadow:0 0 0 4px var(--gold),0 0 0 8px color-mix(in srgb,var(--gold) 25%,transparent)}
@@ -167,9 +172,9 @@ footer p{max-width:62ch;margin:0}
     <p class="sub serif">Um sistema para não depender do INSS, porque o INSS não vai pagar a vida que você quer.</p>
     <p class="lead">Um manual direto, sem jargão, para você sair da leitura e montar sua própria carteira de aposentadoria com ETFs, a partir de R$ 100 por mês.</p>
     <div class="price">
-      <a class="btn" href="https://pay.kiwify.com.br/e5OUrOA">Comprar agora</a>
+      <a class="btn" href="https://pay.kiwify.com.br/e5OUrOA">Quero começar agora</a>
       <div class="price-tag"><div class="v"><small>R$</small>40</div></div>
-      <div class="n">Ebook em PDF<br>50 páginas</div>
+      <div class="n">Acesso imediato<br>Garantia de 7 dias</div>
     </div>
     <ul class="ticks">
       <li>3 carteiras de exemplo</li><li>Simulador de aposentadoria</li><li>2 capítulos bônus</li><li>Glossário</li>
@@ -224,6 +229,18 @@ footer p{max-width:62ch;margin:0}
   <ol class="tl7" id="days"></ol>
 </div></section>
 
+<section class="band" id="para-quem"><div class="wrap fit">
+  <div><h2>Este livro é para você se…</h2><p class="lead mute">Não importa se você ganha pouco ou muito. O que importa é começar, e começar do jeito certo.</p></div>
+  <ul class="fitl">
+    <li>Sente que trabalha muito e o dinheiro nunca sobra</li>
+    <li>Não quer depender do INSS para ter uma velhice tranquila</li>
+    <li>Tem dinheiro parado na poupança ou na conta e sabe que ele está perdendo valor</li>
+    <li>Já pensou em investir, mas travou com tantas siglas e opiniões</li>
+    <li>Quer um método simples, que caiba na rotina e não exija acompanhar o mercado todo dia</li>
+    <li>Paga previdência privada e nunca entendeu direito as taxas</li>
+  </ul>
+</div></section>
+
 <section class="band" id="autor" style="background:light-dark(#f2efe6,#0d1730)"><div class="author">
   <div class="mono" aria-hidden="true"><span>AB</span></div>
   <div>
@@ -239,7 +256,7 @@ footer p{max-width:62ch;margin:0}
   <p class="lead mute" style="margin-inline:auto">O tempo é o maior aliado dos juros compostos. Quanto antes você começar, menos precisará aportar.</p>
   <div class="card">
     <ul>
-      <li>Ebook completo em PDF, 50 páginas</li>
+      <li>O livro completo: 50 páginas diretas ao ponto, sem enrolação</li>
       <li>7 capítulos, do porquê poupar à primeira compra</li>
       <li>3 exemplos didáticos de carteira com ETFs, em diferentes faixas de aporte</li>
       <li>Acesso ao simulador de aposentadoria e à ferramenta de reserva</li>
@@ -251,7 +268,7 @@ footer p{max-width:62ch;margin:0}
       <a class="btn" href="https://pay.kiwify.com.br/e5OUrOA" id="checkout">Quero o livro</a>
     </div>
   </div>
-  <p class="draft">Pagamento seguro pela Kiwify. O PDF é enviado ao seu e-mail após a confirmação.</p>
+  <p class="draft">Pagamento seguro pela Kiwify. Você recebe o livro no seu e-mail assim que o pagamento é confirmado. Garantia incondicional de 7 dias.</p>
 </div></section>
 
 <section class="band" id="faq"><div class="wrap">
@@ -289,13 +306,16 @@ const days=[['Organize','Descubra para onde vai o seu dinheiro.'],['Proteja','D�
 document.getElementById('days').innerHTML=days.map((d,i)=>`<li><span class="d">${i+1}</span><div><b>Dia ${i+1}: ${d[0]}</b><span>${d[1]}</span></div></li>`).join('');
 
 const faq=[
-  ['Para quem é este livro?','Para quem está começando e quer um plano simples de aposentadoria, especialmente jovens até 30 anos, que têm o tempo como maior aliado. Não é preciso nenhum conhecimento prévio de investimentos.'],
-  ['Preciso de muito dinheiro para começar?','Não. O livro mostra exemplos de diversificação a partir de R$ 100 por mês e como ampliar a carteira conforme sua renda crescer.'],
-  ['Em qual formato recebo o livro?','Em PDF, com 50 páginas, para ler no celular, tablet ou computador. Você recebe o arquivo logo após a confirmação do pagamento.'],
-  ['Preciso de uma corretora específica?','Não. Qualquer corretora confiável com taxa zero de corretagem e custódia serve. O livro usa o BB Investimentos como exemplo prático, com passo a passo ilustrado.'],
-  ['O livro é uma recomendação de investimento?','Não. O conteúdo é estritamente educacional e não constitui recomendação personalizada de compra ou venda de valores mobiliários. O objetivo é ensinar você a estruturar o próprio plano.'],
-  ['Posso pedir reembolso?','Sim. Compras pela internet têm direito de arrependimento de 7 dias, conforme o Código de Defesa do Consumidor.'],
-  ['Ficou com outra dúvida?','Escreva para albertbidjeke@gmail.com.']
+  ['Nunca investi na vida. Vou conseguir acompanhar?','Sim, o livro foi escrito justamente para você. Começa do zero, explica cada termo em linguagem do dia a dia e termina com um passo a passo ilustrado até a sua primeira compra. Se você usa aplicativo de banco, consegue seguir o método.'],
+  ['Ganho pouco. Vale a pena começar agora?','Vale, e quanto antes, melhor. No longo prazo, o tempo pesa mais do que o valor investido. O livro mostra como começar com a partir de R$ 100 por mês e como crescer os aportes conforme a sua renda aumenta.'],
+  ['Investir na bolsa não é arriscado demais?','Risco é investir sem saber o que está fazendo. O livro ensina a montar primeiro a sua reserva de emergência e depois a diversificar entre diferentes classes de ativos, para que uma queda de um lado seja amortecida pelo outro.'],
+  ['Vou ter que acompanhar o mercado todos os dias?','Não. O método foi pensado para quem tem uma vida para viver: você investe uma vez por mês, fecha o aplicativo e só volta no mês seguinte. Sem gráficos, sem notícias, sem ansiedade.'],
+  ['Já tenho previdência privada ou dinheiro na poupança. O livro me ajuda?','Sim. Você vai entender quanto a inflação e as taxas estão custando para o seu patrimônio, com uma comparação clara entre uma previdência tradicional e uma carteira de baixo custo, e vai saber o que fazer a partir daí.'],
+  ['Em quanto tempo consigo colocar em prática?','O livro termina com um plano de 7 dias. Em uma semana, dedicando poucos minutos por dia, você sai da leitura com a reserva encaminhada e o primeiro investimento feito.'],
+  ['Como recebo o livro?','Logo após a confirmação do pagamento, você recebe o livro no seu e-mail. Com Pix, a liberação é praticamente imediata. Dá para ler no celular, no tablet ou no computador, quantas vezes quiser.'],
+  ['E se eu não gostar?','Sua compra tem garantia incondicional de 7 dias. Se por qualquer motivo achar que o livro não é para você, peça o reembolso pela própria Kiwify e receba 100% do valor de volta, sem perguntas. O risco é todo meu.'],
+  ['O livro diz exatamente em que eu devo investir?','O conteúdo é educacional: em vez de dar uma dica que vale por um mês, ele ensina um sistema para você tomar suas próprias decisões com segurança pelo resto da vida. Não constitui recomendação personalizada de investimento.'],
+  ['Ficou com outra dúvida?','Escreva para albertbidjeke@gmail.com. Eu mesmo respondo.']
 ];
 document.getElementById('faqList').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 }
