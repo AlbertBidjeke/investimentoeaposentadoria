@@ -211,8 +211,8 @@ nav a.l{text-decoration:none;font-size:15px;color:#cfd6ea}nav a.l:hover{color:#f
 @media(max-width:480px){.bd{text-align:start}.chips button{padding:8px 10px;font-size:13.5px}.infl{padding:18px 16px}}
 /* author */
 .author{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:960px;margin:0 auto}
-.mono{width:clamp(110px,14vw,160px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#22397a,var(--navy));display:grid;place-items:center;box-shadow:0 0 0 4px var(--gold),0 0 0 8px color-mix(in srgb,var(--gold) 25%,transparent)}
-.mono span{font:500 clamp(40px,5vw,56px) Lora,serif;font-style:italic;color:var(--gold2)}
+.mono{width:clamp(140px,18vw,200px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#22397a,var(--navy));display:grid;place-items:center;box-shadow:0 0 0 4px var(--gold),0 0 0 8px color-mix(in srgb,var(--gold) 25%,transparent)}
+.mono{overflow:hidden}.mono img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}.mono span{font:500 clamp(40px,5vw,56px) Lora,serif;font-style:italic;color:var(--gold2)}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .badges span{border:1px solid var(--gold);color:var(--ink);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
 @media(max-width:600px){.author{grid-template-columns:1fr;text-align:center}.badges{justify-content:center}}
@@ -360,7 +360,7 @@ footer p{max-width:62ch;margin:0}
 </div></section>
 
 <section class="band" id="autor" style="background:light-dark(#f2efe6,#0d1730)"><div class="author">
-  <div class="mono" aria-hidden="true"><span>AB</span></div>
+  <div class="mono"><img src="autor.jpg" width="420" height="420" alt="Foto de Albert Bidjeke, autor do livro" loading="lazy"></div>
   <div>
     <h2>Sobre o autor</h2>
     <p class="lead">Albert Bidjeke é assessor de investimentos, possui certificações ANCORD e CPA e reúne ampla experiência no mercado financeiro e na área contábil. Tem passagem por grandes firmas de contabilidade e é um verdadeiro apaixonado por finanças.</p>
