@@ -178,6 +178,17 @@ nav a.l{text-decoration:none;font-size:15px;color:#cfd6ea}nav a.l:hover{color:#f
 .ih2{margin:22px 0 12px;padding-top:18px;border-top:1px dashed var(--line)}.ih2 b{display:block;font:900 19px/1.1 Archivo,sans-serif}.ih2 span{font-size:14px;color:var(--mute)}
 .nowv.sm{color:var(--ink);font-size:17px}.nowv.red{color:light-dark(#9e3a38,#f0a3a0)}
 .fill.cost{background:repeating-linear-gradient(135deg,#9e3a38 0 10px,#b44a47 10px 20px)}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:16px 0 8px;font-size:14px;color:var(--mute)}
+.cg label{display:flex;flex-direction:column;gap:6px}.cg b{color:var(--ink)}
+.cg input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.cg .mw2{display:block}.cg .mw2 input{width:100%;font:600 16px Inter,sans-serif;padding:10px 12px 10px 40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}.cg .mw2 input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:480px){.cg{grid-template-columns:1fr}}
+.fig2{position:relative;height:250px;margin-top:6px}.fig2 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.res3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.res3>div{background:light-dark(#f6f4ee,#0a1226);border-radius:12px;padding:10px 12px}
+.res3 span{display:block;font-size:12.5px;color:var(--mute)}
+.res3 b{font:900 clamp(16px,2vw,20px)/1.2 Archivo,sans-serif;white-space:nowrap}
+.res3 .red{color:light-dark(#9e3a38,#f0a3a0)}.res3 .gold{color:var(--gold)}
 /* author */
 .author{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:960px;margin:0 auto}
 .mono{width:clamp(110px,14vw,160px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#22397a,var(--navy));display:grid;place-items:center;box-shadow:0 0 0 4px var(--gold),0 0 0 8px color-mix(in srgb,var(--gold) 25%,transparent)}
@@ -254,19 +265,20 @@ footer p{max-width:62ch;margin:0}
       <div class="stats2"><div class="stat"><b>−87%</b>do poder de compra do real em 32 anos</div><div class="stat"><b>R$ 100</b>por mês já é o suficiente para começar</div></div>
     </div>
     <div class="infl" id="infl">
-      <div class="ih"><b>O poder da inflação</b><span>Quanto vale hoje, em poder de compra, o dinheiro de 1994</span></div>
-      <div class="notes" role="group" aria-label="Escolha uma cédula de 1994">
-        <button type="button" data-v="10">R$ 10</button><button type="button" data-v="20">R$ 20</button><button type="button" data-v="50">R$ 50</button><button type="button" data-v="100" aria-pressed="true">R$ 100</button>
+      <div class="ih"><b>Parado ou investido?</b><span>O que acontece com o seu dinheiro, em poder de compra de hoje</span></div>
+      <div class="cg">
+        <label>Valor guardado<span class="mw2"><span>R$</span><input id="cv" type="number" inputmode="decimal" min="0" step="100" value="10000"></span></label>
+        <label>Prazo: <b id="tP">30 anos</b><input id="cP" type="range" min="5" max="40" step="1" value="30"></label>
+        <label>Inflação média: <b id="tI">4,5% a.a.</b><input id="cI" type="range" min="2" max="10" step="0.5" value="4.5"></label>
+        <label>Ganho real investindo: <b id="tR">4% a.a.</b><input id="cR" type="range" min="1" max="8" step="0.5" value="4"></label>
       </div>
-      <label class="own" for="ival">Ou digite um valor<span class="mw2"><span>R$</span><input id="ival" type="number" inputmode="decimal" min="1" step="1" value="100"></span></label>
-      <div class="bar"><div class="bl">1994</div><div class="track"><div class="fill full" style="width:100%"><span id="v94">R$ 100,00</span></div></div><div class="nowv" aria-hidden="true"></div></div>
-      <div class="bar"><div class="bl">2026</div><div class="track"><div class="fill now" id="fnow" style="width:13.16%"></div><div class="lost" id="flost" style="width:86.84%"><span id="vlost">−R$ 86,84</span></div></div><div class="nowv" id="vnow">R$ 13,16</div></div>
-      <p class="iout" id="iout">Os seus <b>R$ 100,00</b> de 1994 compram hoje o que <b>R$ 13,16</b> compravam na época. A inflação levou <b>R$ 86,84</b>.</p>
-      <div class="ih2"><b>E o contrário?</b><span>Quanto custa hoje o que esse valor comprava em 1994</span></div>
-      <div class="bar"><div class="bl">1994</div><div class="track"><div class="fill full" id="c94" style="width:11.24%"></div></div><div class="nowv sm" id="vc94">R$ 100,00</div></div>
-      <div class="bar"><div class="bl">2026</div><div class="track"><div class="fill cost" style="width:100%"><span id="vc26in"></span></div></div><div class="nowv red" id="vc26">R$ 890,00</div></div>
-      <p class="iout" id="iout2">O que custava <b>R$ 100,00</b> em 1994 custa hoje <b>R$ 890,00</b>. Quase 9 vezes o preço.</p>
-      <p class="isrc">Fonte: Capítulo 2 do livro, com base no IPCA de 1994 a 2026.</p>
+      <div class="fig2"><svg id="cs" role="img" aria-label="Gráfico comparando dinheiro parado e investido ao longo do tempo"></svg></div>
+      <div class="res3">
+        <div><span>Parado</span><b class="red" id="oP">R$ 2.670</b></div>
+        <div><span>Investido</span><b class="gold" id="oI">R$ 32.434</b></div>
+        <div><span>Você deixa de ganhar</span><b id="oD">R$ 29.764</b></div>
+      </div>
+      <p class="isrc">Simulação educacional com taxas constantes, em valores de hoje. Não é promessa de rentabilidade.</p>
     </div>
   </div>
 </div></section>
@@ -408,17 +420,17 @@ const faq=[
   ['Ficou com outra dúvida?','Escreva para albertbidjeke@gmail.com. Eu mesmo respondo.']
 ];
 {const st=document.getElementById('sticky'),hero=document.getElementById('topo'),off=document.getElementById('comprar');let a=false,b=false;const set=()=>{const on=a&&!b;st.classList.toggle('on',on);st.setAttribute('aria-hidden',on?'false':'true');st.querySelector('a').tabIndex=on?0:-1};if('IntersectionObserver' in window){const io1=new IntersectionObserver(e=>{a=!e[0].isIntersecting;set()});io1.observe(hero);const io2=new IntersectionObserver(e=>{b=e[0].isIntersecting;set()});io2.observe(off)}}
-{const K=0.1316,fm=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const $=id=>document.getElementById(id),inp=$('ival'),bs=[...document.querySelectorAll('.notes button')];
-const upd=v=>{v=Math.max(0,Math.min(1e9,+v||0));const n=v*K,l=v-n;
-$('v94').textContent=fm(v);$('vnow').textContent=fm(n);$('vlost').textContent='−'+fm(l);
-$('fnow').style.width='0%';$('flost').style.width='100%';
-requestAnimationFrame(()=>requestAnimationFrame(()=>{$('fnow').style.width=(K*100)+'%';$('flost').style.width=((1-K)*100)+'%'}));
-const c=v*8.9;$('vc94').textContent=fm(v);$('vc26').textContent=fm(c);$('c94').style.width='0%';requestAnimationFrame(()=>requestAnimationFrame(()=>{$('c94').style.width=(100/8.9)+'%'}));$('iout2').innerHTML='O que custava <b>'+fm(v)+'</b> em 1994 custa hoje <b>'+fm(c)+'</b>. Quase 9 vezes o preço.';
-$('iout').innerHTML='Os seus <b>'+fm(v)+'</b> de 1994 compram hoje o que <b>'+fm(n)+'</b> compravam na época. A inflação levou <b>'+fm(l)+'</b>.'};
-bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));inp.value=b.dataset.v;upd(b.dataset.v)}));
-inp.addEventListener('input',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===inp.value?'true':'false'));upd(inp.value)});
-if('IntersectionObserver' in window){const io3=new IntersectionObserver(e=>{if(e[0].isIntersecting){upd(inp.value);io3.disconnect()}},{threshold:.4});io3.observe($('infl'))}}
+{const $=id=>document.getElementById(id),cs=$('cs'),f0=v=>'R$ '+Math.round(v).toLocaleString('pt-BR'),pc=v=>(+v).toLocaleString('pt-BR')+'% a.a.';
+const st={};const read=()=>{st.v=Math.max(0,+$('cv').value||0);st.t=+$('cP').value;st.i=+$('cI').value/100;st.r=+$('cR').value/100;$('tP').textContent=st.t+' anos';$('tI').textContent=pc($('cI').value);$('tR').textContent=pc($('cR').value)};
+const draw=()=>{const W=cs.clientWidth,H=cs.clientHeight;if(!W)return;const L=W<420?36:46,R=10,T=26,B=24,v=st.v,n=st.t;
+const pv=t=>v/Math.pow(1+st.i,t),iv=t=>v*Math.pow(1+st.r,t),mx=Math.max(iv(n),v)*1.08||1;
+const x=t=>L+(W-L-R)*t/n,y=q=>T+(H-T-B)*(1-q/mx);let a='',b='';for(let t=0;t<=n;t++){a+=x(t).toFixed(1)+','+y(pv(t)).toFixed(1)+' ';b+=x(t).toFixed(1)+','+y(iv(t)).toFixed(1)+' '}
+const rev=a.trim().split(' ').reverse().join(' ');let g='';for(let k=0;k<=4;k++){const q=mx/1.08*k/4,yy=y(q).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L-6}" y="${+yy+4}" font-size="11" text-anchor="end" fill="var(--mute)">${q>=1e6?(q/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':Math.round(q/1000)+' mil'}</text>`}
+const tk=W<420?[0,n]:[0,Math.round(n/3),Math.round(2*n/3),n];g+=tk.map((t,i)=>`<text x="${x(t)}" y="${H-6}" font-size="11" text-anchor="${i==0?'start':i==tk.length-1?'end':'middle'}" fill="var(--mute)">${t==0?'hoje':t+' anos'}</text>`).join('');
+const xm=x(n*.55),ym=(y(pv(n*.55))+y(iv(n*.55)))/2;
+cs.innerHTML=g+`<polygon points="${b} ${rev}" fill="var(--gold)" fill-opacity=".14"/><polyline points="${b}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round"/><polyline points="${a}" fill="none" stroke="#b44a47" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(n)}" cy="${y(iv(n))}" r="5" fill="var(--gold)"/><circle cx="${x(n)}" cy="${y(pv(n))}" r="5" fill="#b44a47"/>`+(W>380?`<text x="${xm}" y="${ym+4}" font-size="12.5" text-anchor="middle" fill="var(--mute)">o que você deixa de ganhar</text>`:'');
+$('oP').textContent=f0(pv(n));$('oI').textContent=f0(iv(n));$('oD').textContent=f0(iv(n)-pv(n))};
+['cv','cP','cI','cR'].forEach(id=>$(id).addEventListener('input',()=>{read();draw()}));read();const ro=new ResizeObserver(draw);ro.observe(cs)}
 document.getElementById('faqList').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 }
 </script>
