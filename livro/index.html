@@ -100,6 +100,25 @@ nav a.l{text-decoration:none;font-size:15px;color:#cfd6ea}nav a.l:hover{color:#f
 .days .card{flex:0 0 min(78%,250px);scroll-snap-align:start;padding:20px}
 .days b{font:900 15px Archivo,sans-serif;color:var(--gold);display:block;margin-bottom:6px}
 .days p{font-size:15px;margin:0}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px;margin-top:32px}
+.ch{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px 20px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.ch:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(15,29,64,.5)}
+.ch .n{position:absolute;top:8px;inset-inline-end:14px;font:900 64px/1 Archivo,sans-serif;color:var(--gold);opacity:.16}
+.ch .ic{width:48px;height:48px;border-radius:14px;background:var(--navy);display:grid;place-items:center;margin-bottom:16px}
+.ch .ic svg{width:24px;height:24px;stroke:var(--gold2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ch .tg{font:600 12.5px Inter,sans-serif;color:var(--gold);margin-bottom:4px}
+.ch h3{font-size:18px;margin:0 0 6px}
+.ch p{font-size:15px;color:var(--mute);margin:0}
+.ch.bn{background:var(--navy);border-color:var(--gold);color:#eef1f8}.ch.bn p{color:#b8c2dc}.ch.bn .ic{background:var(--gold)}.ch.bn .ic svg{stroke:var(--navy)}.ch.bn .tg{color:var(--gold2)}
+.tl7{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;position:relative}
+.tl7::before{content:"";position:absolute;top:22px;inset-inline:6%;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.tl7 li{position:relative;text-align:center}
+.tl7 .d{width:46px;height:46px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--navy);color:var(--gold2);font:900 17px Archivo,sans-serif;box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--gold)}
+.tl7 b{display:block;font:700 15.5px/1.25 Archivo,sans-serif;margin-bottom:4px}
+.tl7 span{font-size:14px;color:var(--mute);display:block}
+@media(max-width:900px){.tl7{grid-template-columns:1fr;gap:0}.tl7::before{top:10px;bottom:10px;inset-inline:22px auto;width:2px;height:auto}.tl7 li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;text-align:start;padding:8px 0 16px}.tl7 .d{margin:0}}
+@media(prefers-reduced-motion:reduce){.ch{transition:none}}
+@media(min-width:1100px){.chs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 /* author */
 .author{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:960px;margin:0 auto}
 .mono{width:clamp(110px,14vw,160px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#22397a,var(--navy));display:grid;place-items:center;box-shadow:0 0 0 4px var(--gold),0 0 0 8px color-mix(in srgb,var(--gold) 25%,transparent)}
@@ -175,19 +194,8 @@ footer p{max-width:62ch;margin:0}
 
 <section class="band" id="conteudo" style="padding-top:0"><div class="wrap">
   <h2>O que você vai aprender</h2>
-  <p class="lead mute">Sete capítulos na sequência certa, do porquê poupar até a primeira compra no aplicativo da corretora. Cada capítulo fecha com um conceito-chave e quadros de glossário rápido.</p>
-  <ol class="toc">
-    <li><span class="t">Capítulo 1</span><div><strong>Por que poupar?</strong><span>A armadilha do INSS e o poder do tempo.</span></div></li>
-    <li><span class="t">Capítulo 2</span><div><strong>O que fazer com a poupança</strong><span>Como vencer a inflação com ativos financeiros.</span></div></li>
-    <li><span class="t">Capítulo 3</span><div><strong>Os produtos e os objetivos</strong><span>As três classes de ativos e por que as ações são o motor da aposentadoria.</span></div></li>
-    <li><span class="t">Capítulo 4</span><div><strong>Reserva de emergência</strong><span>Quanto guardar e onde deixar o dinheiro antes de investir.</span></div></li>
-    <li><span class="t">Capítulo 5</span><div><strong>A estratégia de aposentadoria</strong><span>Diversificação, ETFs e a filosofia All Weather.</span></div></li>
-    <li><span class="t">Capítulo 6</span><div><strong>As carteiras</strong><span>Três exemplos didáticos de carteira diversificada.</span></div></li>
-    <li><span class="t">Capítulo 7</span><div><strong>Investindo na prática</strong><span>Corretora taxa zero, passo a passo no BB Investimentos e as regras de ouro de execução.</span></div></li>
-    <li><span class="t">Bônus</span><div><strong>Disciplina e proteção</strong><span>O que evitar, como medir resultados e como se defender de golpes.</span></div></li>
-    <li><span class="t">Bônus</span><div><strong>Tesouro Direto</strong><span>Como aproveitar os picos de juros reais para turbinar a carteira.</span></div></li>
-    <li><span class="t">Anexos</span><div><strong>Primeiros 7 dias, glossário e recomendações</strong><span>Um plano de ação, os termos essenciais e os livros e ferramentas que o autor usa.</span></div></li>
-  </ol>
+  <p class="lead mute">Do primeiro real guardado até a sua carteira funcionando sozinha, em uma leitura leve, visual e sem jargão.</p>
+  <div class="chs" id="chs"></div>
 </div></section>
 
 <section class="band navy" id="carteiras"><div class="wrap">
@@ -212,8 +220,8 @@ footer p{max-width:62ch;margin:0}
   </div>
 
   <h3 style="margin-top:56px;font-size:24px">Seus primeiros 7 dias</h3>
-  <p class="mute" style="max-width:62ch">O livro termina com um plano simples para sair da leitura e agir.</p>
-  <div class="days" id="days" tabindex="0" aria-label="Plano dos primeiros 7 dias"></div>
+  <p class="mute" style="max-width:62ch">Uma semana para sair da teoria e começar de verdade. Poucos minutos por dia.</p>
+  <ol class="tl7" id="days"></ol>
 </div></section>
 
 <section class="band" id="autor" style="background:light-dark(#f2efe6,#0d1730)"><div class="author">
@@ -264,8 +272,21 @@ document.getElementById('pf').innerHTML=pf.map(p=>`<div class="card">
   <div class="amt"><small>Aporte de </small>${p[0]}<small> / mês</small></div><h3>${p[1]}</h3>
   <div class="locked"><div class="ghost" aria-hidden="true"><i></i><i></i><i></i></div><div class="lk">${lock}<span>A composição e a lógica de cada escolha estão explicadas no livro.</span></div></div></div>`).join('');
 
-const days=['Calcule seu custo de vida e defina a meta da reserva de emergência.','Escolha onde a reserva vai ficar e faça o primeiro depósito.','Defina quanto vai poupar por mês, como primeiro compromisso do mês.','Monte sua carteira de acordo com o valor que cabe no seu aporte.','Abra conta em uma corretora com taxa zero de corretagem e custódia.','Faça o primeiro aporte entre 14h e 15h30, com ordem limitada.','Agende o próximo aporte, feche o aplicativo e anote a data para comparar com o IPCA.'];
-document.getElementById('days').innerHTML=days.map((d,i)=>`<div class="card"><b>Dia ${i+1}</b><p>${d}</p></div>`).join('');
+const IC={"piggy": "<path d=\"M5 11a7 6 0 0114 0v3a4 4 0 01-2 3.5V20h-3v-1.5h-4V20H7v-2.5A6 6 0 015 13z\"/><circle cx=\"15\" cy=\"10\" r=\".6\"/><path d=\"M10 6.5h3\"/>", "flame": "<path d=\"M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-3 2-4 2-7 1.5 1 2 2 3 3 0-2 0-4 0-6z\"/>", "layers": "<path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 13l9 5 9-5\"/>", "shield": "<path d=\"M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z\"/><path d=\"M9 12l2 2 4-4\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>", "pie": "<path d=\"M12 3v9h9a9 9 0 11-9-9z\"/><path d=\"M15 3.5A9 9 0 0120.5 9H15z\"/>", "phone": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2\"/><path d=\"M11 18h2\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 018 0v3\"/>", "chart": "<path d=\"M3 20h18M6 16l4-5 3 3 5-7\"/><path d=\"M15 7h3v3\"/>", "book": "<path d=\"M4 5h11a3 3 0 013 3v11H7a3 3 0 01-3-3z\"/><path d=\"M8 9h6M8 13h6\"/>"};
+const chs=[
+ ['piggy','Capítulo 1','Por que poupar?','Entenda por que contar só com o INSS é arriscado e como o tempo joga a seu favor.'],
+ ['flame','Capítulo 2','Vencendo a inflação','Pare de ver seu dinheiro perder valor parado na conta.'],
+ ['layers','Capítulo 3','Os produtos e os objetivos','O mercado financeiro sem siglas complicadas: o que cada investimento faz por você.'],
+ ['shield','Capítulo 4','Reserva de emergência','Monte o escudo que protege você dos imprevistos.'],
+ ['compass','Capítulo 5','A estratégia','A forma simples e barata que grandes investidores usam para crescer com segurança.'],
+ ['pie','Capítulo 6','As carteiras','Veja na prática como montar uma carteira diversificada, mesmo com pouco.'],
+ ['phone','Capítulo 7','Investindo na prática','Do aplicativo à primeira compra, passo a passo e com confiança.'],
+ ['lock','Bônus','Disciplina e proteção','Os erros que mais custam caro e como fugir de golpes.',1],
+ ['chart','Bônus','Tesouro Direto','Como aproveitar os momentos de crise para turbinar seus ganhos.',1],
+ ['book','Extras','7 dias, glossário e recursos','Um plano de ação, os termos do mercado e as leituras que valem a pena.']];
+document.getElementById('chs').innerHTML=chs.map((c,i)=>`<article class="ch${c[4]?' bn':''}">${i<7?`<span class="n" aria-hidden="true">${i+1}</span>`:''}<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[c[0]]}</svg></div><div class="tg">${c[1]}</div><h3>${c[2]}</h3><p>${c[3]}</p></article>`).join('');
+const days=[['Organize','Descubra para onde vai o seu dinheiro.'],['Proteja','Dê o primeiro passo para ficar tranquilo diante de imprevistos.'],['Decida','Defina quanto investir sem apertar o orçamento.'],['Escolha','Encontre a estratégia certa para o seu momento.'],['Prepare','Deixe tudo pronto para investir em minutos.'],['Invista','Faça seu primeiro investimento com segurança.'],['Automatize','Coloque o plano no piloto automático e siga a vida.']];
+document.getElementById('days').innerHTML=days.map((d,i)=>`<li><span class="d">${i+1}</span><div><b>Dia ${i+1}: ${d[0]}</b><span>${d[1]}</span></div></li>`).join('');
 
 const faq=[
   ['Para quem é este livro?','Para quem está começando e quer um plano simples de aposentadoria, especialmente jovens até 30 anos, que têm o tempo como maior aliado. Não é preciso nenhum conhecimento prévio de investimentos.'],
