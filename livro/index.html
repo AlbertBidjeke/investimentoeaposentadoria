@@ -41,6 +41,11 @@ nav a.l{text-decoration:none;font-size:15px;color:#cfd6ea}nav a.l:hover{color:#f
 @media(max-width:760px){nav a.l{display:none}nav .wrap{flex-wrap:nowrap}nav .brand{font-size:13px;line-height:1.2}}
 .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;font:700 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 6px 18px -6px rgba(201,150,43,.7);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.alt{background:#fff;color:#14213d;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
+.btn.alt svg{flex:none}
+.buy{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.buy .btn{white-space:normal;text-align:center}
+.amz{margin:14px 0 0;font-size:15px;color:#d3daee}.amz a{color:var(--gold2);font-weight:700}
 .btn.sm{min-height:40px;padding:8px 18px;font-size:15px}
 /* hero */
 .hero{background:radial-gradient(120% 80% at 80% 10%,#22397a 0%,var(--navy) 55%,#0a1430 100%);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,18px) clamp(56px,7vw,96px)}
@@ -262,6 +267,7 @@ footer p{max-width:62ch;margin:0}
       <div class="price-tag"><div class="v"><small>R$</small>24<small>,90</small></div></div>
       <div class="n">Acesso imediato<br>Garantia de 7 dias</div>
     </div>
+    <p class="amz">Prefere ler no Kindle? <a href="https://a.co/d/05GeDhAf" target="_blank" rel="noopener">Compre na Amazon</a></p>
     <ul class="ticks">
       <li>3 carteiras de exemplo</li><li>Simulador de aposentadoria</li><li>2 capítulos bônus</li><li>Glossário</li>
     </ul>
@@ -384,11 +390,11 @@ footer p{max-width:62ch;margin:0}
     </ul>
     <div class="row">
       <div class="price-tag"><div class="price" style="margin:0"><div class="v"><small>R$</small>24<small>,90</small></div><div class="n">pagamento único<br>Pix ou cartão</div></div></div>
-      <a class="btn" href="https://pay.kiwify.com.br/LaNvmic" id="checkout">Quero o livro</a>
+      <div class="buy"><a class="btn" href="https://pay.kiwify.com.br/LaNvmic" id="checkout">Comprar o livro (PDF) · Kiwify</a><a class="btn alt" href="https://a.co/d/05GeDhAf" target="_blank" rel="noopener">Ler no Kindle · Amazon</a></div>
     </div>
   </div>
-  <div class="guar"><div class="seal"><b>7</b><span>dias de<br>garantia</span></div><p><strong>Risco zero para você.</strong> Leia o livro inteiro. Se em até 7 dias achar que ele não é para você, peça o reembolso e receba 100% do valor de volta, sem perguntas.</p></div>
-  <p class="draft">Pagamento seguro pela Kiwify. Você recebe o livro no seu e-mail assim que o pagamento é confirmado. Garantia incondicional de 7 dias.</p>
+  <div class="guar"><div class="seal"><b>7</b><span>dias de<br>garantia</span></div><p><strong>Risco zero para você.</strong> Leia o livro inteiro. Se em até 7 dias após a compra pela Kiwify achar que ele não é para você, peça o reembolso e receba 100% do valor de volta, sem perguntas.</p></div>
+  <p class="draft">Duas formas de comprar. Pela Kiwify (R$ 24,90): você recebe o livro em PDF no seu e-mail assim que o pagamento é confirmado, com garantia incondicional de 7 dias. Pela Amazon: você lê no app Kindle ou no aparelho Kindle, com o preço e as condições de reembolso da Amazon.</p>
 </div></section>
 
 <section class="band" id="faq"><div class="wrap">
@@ -434,6 +440,7 @@ const faq=[
   ['Já tenho previdência privada ou dinheiro na poupança. O livro me ajuda?','Sim. Você vai entender quanto a inflação e as taxas estão custando para o seu patrimônio, com uma comparação clara entre uma previdência tradicional e uma carteira de baixo custo, e vai saber o que fazer a partir daí.'],
   ['Em quanto tempo consigo colocar em prática?','O livro termina com um plano de 7 dias. Em uma semana, dedicando poucos minutos por dia, você sai da leitura com a reserva encaminhada e o primeiro investimento feito.'],
   ['Como recebo o livro?','Logo após a confirmação do pagamento, você recebe o livro no seu e-mail. Com Pix, a liberação é praticamente imediata. Dá para ler no celular, no tablet ou no computador, quantas vezes quiser.'],
+  ['Posso comprar pela Amazon?','Pode. O livro também está na loja Kindle da Amazon. Lá você lê no aplicativo Kindle (celular, tablet ou computador) ou no aparelho Kindle, e o pagamento e o reembolso seguem as regras da Amazon. Se preferir o PDF no seu e-mail, compre pela Kiwify.'],
   ['E se eu não gostar?','Sua compra tem garantia incondicional de 7 dias. Se por qualquer motivo achar que o livro não é para você, peça o reembolso pela própria Kiwify e receba 100% do valor de volta, sem perguntas. O risco é todo meu.'],
   ['O livro diz exatamente em que eu devo investir?','O conteúdo é educacional: em vez de dar uma dica que vale por um mês, ele ensina um sistema para você tomar suas próprias decisões com segurança pelo resto da vida. Não constitui recomendação personalizada de investimento.'],
   ['Ficou com outra dúvida?','Escreva para albertbidjeke@gmail.com. Eu mesmo respondo.']
